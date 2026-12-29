@@ -1,0 +1,1 @@
+var breakpoints = [{"label":"Desktop","slug":"Desktop","value":"base","direction":"max","isActive":true,"isRequired":true},{"label":"Tablet","slug":"Tablet","value":"1024","direction":"max","isActive":true,"isRequired":true},{"label":"Mobile","slug":"Mobile","value":"767","direction":"max","isActive":true,"isRequired":true}];

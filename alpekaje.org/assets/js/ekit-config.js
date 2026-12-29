@@ -1,0 +1,2 @@
+var ekit_config = {"ajaxurl":"https://alpekaje.org/wp-admin/admin-ajax.php","nonce":"static","i18n":{"video_frame":"Video player","close":"Close","slider_prev":"Previous slide","slider_next":"Next slide","slider_first":"This is the first slide","slider_last":"This is the last slide","slider_bullet":"Go to slide {{index}}"}};
+//# sourceURL=ekit-core-js-extra

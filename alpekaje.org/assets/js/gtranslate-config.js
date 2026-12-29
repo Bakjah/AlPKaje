@@ -1,0 +1,2 @@
+window.gtranslateSettings = window.gtranslateSettings || {};
+window.gtranslateSettings['alpekaje'] = {"default_language":"id","languages":["ar","zh-CN","nl","en","fr","de","id","it","pt","ru","es"],"url_structure":"none","native_language_names":1,"wrapper_selector":"#gt-wrapper-alpekaje","select_language_label":"Select Language","horizontal_position":"right","vertical_position":"bottom"};

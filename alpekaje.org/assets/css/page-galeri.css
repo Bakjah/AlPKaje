@@ -1,0 +1,11 @@
+.elementor-control-bwg_view_type_shortcode .elementor-control-input-wrapper,
+      .elementor-control-bwg_elementor_shortcode input {
+        visibility: hidden;
+      }
+      .elementor-control-bwg_elementor_shortcode input {
+        height: 0;
+      }
+      .elementor-control a.bwg-shortcode-btn {
+        text-decoration: none;
+        border-bottom:none;
+      }

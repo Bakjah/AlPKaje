@@ -1,0 +1,1 @@
+window.wp_kirki = { ajaxUrl: "", restUrl: "", siteUrl: "", apiVersion: "v1", postId: "", nonce: "static", call_from: "", templateId: "", context: { id: 0, type: "page" } };
