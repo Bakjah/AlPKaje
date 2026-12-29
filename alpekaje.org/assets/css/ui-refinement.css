@@ -1,37 +1,36 @@
 /* ==========================================================================
-   AlPeKaje — Professional UI Refinement Layer (Native CSS)
-   Preserves original brand palette (#8318ac, #d4bbdd, #f6ad15, #b9331d, #1085e4),
-   existing typography (Nunito, Open Sans, Poppins, Roboto), and original layout.
+   AlPeKaje — Visual Design Enhancement (Native CSS)
+   Editorial, grounded, human-crafted polish preserving 100% original brand
+   colors (#8318ac, #d4bbdd, #f6ad15, #b9331d, #1085e4), fonts, and layout.
    ========================================================================== */
 
 :root {
   --apk-brand: #8318ac;
-  --apk-brand-dark: #68118a;
-  --apk-brand-soft: rgba(131, 24, 172, 0.08);
-  --apk-brand-ring: rgba(131, 24, 172, 0.22);
+  --apk-brand-dark: #68128a;
+  --apk-brand-soft: rgba(131, 24, 172, 0.065);
+  --apk-brand-ring: rgba(131, 24, 172, 0.18);
   --apk-lavender: #d4bbdd;
+  --apk-lavender-tint: rgba(212, 187, 221, 0.28);
   --apk-gold: #f6ad15;
-  --apk-gold-hover: #e09a0b;
+  --apk-gold-hover: #df990a;
   --apk-accent-hover: #b9331d;
-  --apk-blue: #1085e4;
-  --apk-blue-dark: #055394;
-  --apk-ink: #1a1a1f;
-  --apk-text: #3a3d45;
-  --apk-muted: #666b75;
-  --apk-border: rgba(18, 26, 36, 0.11);
+  --apk-ink: #18181b;
+  --apk-text: #343740;
+  --apk-muted: #646873;
+  --apk-hairline: rgba(24, 24, 27, 0.1);
+  --apk-hairline-soft: rgba(24, 24, 27, 0.065);
   --apk-surface: #ffffff;
-  --apk-surface-subtle: #f8f7fa;
-  --apk-radius-sm: 6px;
-  --apk-radius-md: 10px;
-  --apk-radius-lg: 14px;
-  --apk-shadow-xs: 0 2px 8px rgba(18, 26, 36, 0.05);
-  --apk-shadow-sm: 0 6px 20px rgba(18, 26, 36, 0.07);
-  --apk-shadow-md: 0 12px 32px rgba(18, 26, 36, 0.11);
-  --apk-transition: 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+  --apk-surface-warm: #faf9fb;
+  --apk-radius-sharp: 4px;
+  --apk-radius-soft: 6px;
+  --apk-radius-overlay: 8px;
+  --apk-shadow-hover: 0 8px 22px rgba(24, 24, 27, 0.08);
+  --apk-shadow-overlay: 0 12px 32px rgba(24, 24, 27, 0.14), 0 2px 6px rgba(24, 24, 27, 0.06);
+  --apk-ease: 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
 
 /* --------------------------------------------------------------------------
-   1. Base Rendering, Overflow Guard & Accessible Focus
+   1. Base Rendering, Reading Comfort & Accessible Focus
    -------------------------------------------------------------------------- */
 html {
   scroll-behavior: smooth;
@@ -50,12 +49,12 @@ button,
 input,
 textarea,
 select {
-  transition: color var(--apk-transition),
-              background-color var(--apk-transition),
-              border-color var(--apk-transition),
-              box-shadow var(--apk-transition),
-              transform var(--apk-transition),
-              opacity var(--apk-transition);
+  transition: color var(--apk-ease),
+              background-color var(--apk-ease),
+              border-color var(--apk-ease),
+              box-shadow var(--apk-ease),
+              transform var(--apk-ease),
+              opacity var(--apk-ease);
 }
 
 a:focus-visible,
@@ -72,15 +71,42 @@ img {
 }
 
 /* --------------------------------------------------------------------------
-   2. Header, Sticky Bar & Navigation Polish
+   2. Header, Sticky Navigation & Breadcrumbs
    -------------------------------------------------------------------------- */
+header#masthead.site-header,
 .site-header {
-  transition: box-shadow var(--apk-transition), background-color var(--apk-transition);
+  position: relative;
+  z-index: 900 !important;
+  border-bottom: 1px solid var(--apk-hairline-soft);
+  transition: box-shadow var(--apk-ease), background-color var(--apk-ease);
+}
+
+.site-header .overlay-header,
+.site-header .bottom-header,
+.site-header .fixed-header {
+  position: relative;
+  z-index: 901 !important;
 }
 
 .site-header.sticky-header,
 .site-header.fixed-header.sticky-header {
-  box-shadow: 0 4px 20px rgba(18, 26, 36, 0.09);
+  box-shadow: 0 2px 14px rgba(24, 24, 27, 0.07);
+}
+
+.site-header.sticky-header .fixed-header {
+  position: fixed !important;
+  z-index: 901 !important;
+}
+
+.site-header .main-navigation-wrap,
+.site-header .main-navigation {
+  position: relative;
+  z-index: 902 !important;
+}
+
+.site-header .main-navigation ul.menu ul.sub-menu,
+.site-header .mobile-menu-container .slicknav_nav {
+  z-index: 905 !important;
 }
 
 .site-header .site-branding a {
@@ -88,39 +114,53 @@ img {
   align-items: center;
 }
 
-.site-header .site-branding img {
-  transition: transform var(--apk-transition);
-}
-
-.site-header .site-branding a:hover img {
-  transform: scale(1.03);
-}
-
 .main-navigation ul.menu > li > a {
   font-weight: 600;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.02em;
+  padding: 16px 14px !important;
   position: relative;
 }
 
-.main-navigation ul.menu > li > a:hover,
+.main-navigation ul.menu > li > a::before {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 8px;
+  height: 2px;
+  background-color: var(--apk-brand);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform var(--apk-ease);
+  pointer-events: none;
+}
+
+.main-navigation ul.menu > li:hover > a::before,
+.main-navigation ul.menu > li.current-menu-item > a::before,
+.main-navigation ul.menu > li.current_page_item > a::before,
+.main-navigation ul.menu > li.current-menu-ancestor > a::before {
+  transform: scaleX(1);
+}
+
+.main-navigation ul.menu > li:hover > a,
 .main-navigation ul.menu > li.current-menu-item > a,
-.main-navigation ul.menu > li.current_page_item > a {
+.main-navigation ul.menu > li.current_page_item > a,
+.main-navigation ul.menu > li.current-menu-ancestor > a {
   color: var(--apk-brand);
 }
 
-/* Refined dropdown submenu */
+/* Clean architectural dropdown submenu */
 .main-navigation ul.menu ul.sub-menu {
-  border-radius: var(--apk-radius-md);
-  box-shadow: var(--apk-shadow-md);
-  border: 1px solid var(--apk-border);
+  border-radius: var(--apk-radius-soft);
+  box-shadow: var(--apk-shadow-overlay);
+  border: 1px solid var(--apk-hairline);
   padding: 6px 0;
-  min-width: 220px;
-  overflow: hidden;
+  min-width: 224px;
   background-color: var(--apk-surface);
 }
 
 .main-navigation ul.menu ul.sub-menu li {
-  border-bottom: 1px solid rgba(18, 26, 36, 0.05);
+  border-bottom: 1px solid var(--apk-hairline-soft);
 }
 
 .main-navigation ul.menu ul.sub-menu li:last-child {
@@ -128,10 +168,10 @@ img {
 }
 
 .main-navigation ul.menu ul.sub-menu li a {
-  padding: 11px 18px;
+  padding: 10px 18px;
   font-size: 14px;
   font-weight: 500;
-  line-height: 1.4;
+  line-height: 1.45;
   color: var(--apk-ink);
   display: block;
 }
@@ -140,102 +180,126 @@ img {
 .main-navigation ul.menu ul.sub-menu li.current-menu-item > a {
   background-color: var(--apk-brand-soft);
   color: var(--apk-brand);
-  padding-left: 22px;
 }
 
-/* Breadcrumbs refinement */
+/* Editorial breadcrumbs — quiet, structured, unboxed */
 .breadcrumbs {
-  border-radius: var(--apk-radius-sm);
-  padding: 12px 18px;
-  font-size: 13.5px;
+  background-color: transparent;
+  border-bottom: 1px solid var(--apk-hairline-soft);
+  padding: 10px 0;
+  font-size: 13px;
   line-height: 1.5;
   color: var(--apk-muted);
-  border: 1px solid rgba(18, 26, 36, 0.06);
+  letter-spacing: 0.01em;
 }
 
 .breadcrumbs a {
-  color: var(--apk-brand);
-  font-weight: 500;
+  color: var(--apk-text);
+  font-weight: 600;
   text-decoration: none;
 }
 
 .breadcrumbs a:hover {
-  color: var(--apk-accent-hover);
+  color: var(--apk-brand);
   text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 /* --------------------------------------------------------------------------
-   3. Typography, Articles, Lists, Blockquotes & Tables
+   3. Editorial Typography, Long-Form Reading & Native Tables
    -------------------------------------------------------------------------- */
 .wrap-detail-page {
-  padding-top: 32px;
-  padding-bottom: 56px;
+  padding-top: 36px;
+  padding-bottom: 64px;
 }
 
 .page-title.entry-title,
 .entry-header .entry-title {
-  line-height: 1.28;
-  letter-spacing: -0.015em;
-  margin-bottom: 18px;
+  line-height: 1.24;
+  letter-spacing: -0.02em;
+  margin-bottom: 20px;
 }
 
-.single-post .entry-content,
-.page .entry-content p {
-  line-height: 1.78;
+/* Improve long-form reading rhythm on Profil, Sejarah, Sustainable Livelihood, Articles */
+.elementor-2097 .elementor-element.elementor-element-f0f0b3a,
+.elementor-2097 .elementor-element.elementor-element-f0f0b3a > .e-con-inner {
+  --e-con-grid-template-rows: auto auto !important;
+  grid-template-rows: auto auto !important;
+  row-gap: 18px !important;
+  --row-gap: 18px !important;
+}
+
+.sina-title .sina-title-desc,
+.elementor-widget-text-editor,
+.single-post .entry-content {
+  line-height: 1.8 !important;
+  color: var(--apk-text);
+}
+
+.sina-title .sina-title-title,
+.elementskit-section-title-wraper .elementskit-section-title {
+  letter-spacing: -0.018em;
+  line-height: 1.28;
 }
 
 .single-post .entry-content {
-  color: var(--apk-text);
   font-size: 16px;
 }
 
 .single-post .entry-content p {
-  margin-bottom: 1.25em;
+  margin-bottom: 1.3em;
 }
 
 .single-post .entry-content h2,
 .single-post .entry-content h3,
 .single-post .entry-content h4 {
-  margin-top: 1.6em;
+  margin-top: 1.75em;
   margin-bottom: 0.65em;
-  line-height: 1.35;
-  letter-spacing: -0.01em;
+  line-height: 1.32;
+  letter-spacing: -0.015em;
 }
 
 .single-post .entry-content ul,
 .single-post .entry-content ol {
-  margin-bottom: 1.35em;
-  padding-left: 1.4em;
+  margin-bottom: 1.4em;
+  padding-left: 1.45em;
 }
 
 .single-post .entry-content li {
-  margin-bottom: 0.45em;
-  line-height: 1.72;
+  margin-bottom: 0.5em;
+  line-height: 1.74;
 }
 
 .single-post .entry-content img,
-.single-feature-image img {
-  border-radius: var(--apk-radius-md);
+.single-feature-image img,
+.elementor-2582 .elementor-widget-image img {
+  border-radius: var(--apk-radius-sharp);
 }
 
 .single-feature-image {
-  margin-bottom: 28px;
+  margin-bottom: 30px;
   overflow: hidden;
-  border-radius: var(--apk-radius-md);
-  box-shadow: var(--apk-shadow-xs);
+  border-radius: var(--apk-radius-sharp);
 }
 
-/* Blockquote polish */
+/* Editorial blockquote (disable Bosa's oversized hanging 60x60 quote icon) */
 blockquote,
 .wp-block-quote {
-  border-left: 4px solid var(--apk-brand);
-  background: var(--apk-surface-subtle);
-  padding: 18px 22px;
+  border-left: 3px solid var(--apk-brand);
+  background: transparent;
+  padding: 6px 0 6px 20px;
   margin: 24px 0;
-  border-radius: 0 var(--apk-radius-md) var(--apk-radius-md) 0;
   color: var(--apk-ink);
   font-style: italic;
-  line-height: 1.75;
+  font-size: 1.04em;
+  line-height: 1.76;
+  position: relative;
+}
+
+blockquote::before,
+.wp-block-quote::before {
+  display: none !important;
+  content: none !important;
 }
 
 blockquote p:last-child,
@@ -243,35 +307,117 @@ blockquote p:last-child,
   margin-bottom: 0;
 }
 
-/* Clean, readable table styling across all pages */
+/* Profil (elementor-2097) — clean Vision/Mission & numbered list (5dddf99) blockquotes */
+.elementor-2097 .elementor-widget-text-editor blockquote {
+  font-style: normal;
+  padding: 8px 0 8px 18px;
+  margin: 16px 0;
+}
+
+.elementor-2097 .elementor-widget-text-editor blockquote h1 {
+  margin: 0 0 10px 0;
+  font-size: 24px;
+  line-height: 1.3;
+}
+
+.elementor-2097 .elementor-widget-text-editor blockquote h6 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.74;
+  color: var(--apk-text);
+}
+
+.elementor-2097 .elementor-element.elementor-element-e18c553 > .elementor-element-populated {
+  padding: 32px 30px !important;
+  border: 1px solid var(--apk-hairline) !important;
+  border-top: 3px solid var(--apk-brand) !important;
+  border-radius: var(--apk-radius-soft) !important;
+  box-shadow: 0 6px 24px rgba(24, 24, 27, 0.08) !important;
+  background-color: var(--apk-surface);
+}
+
+.elementor-2097 .elementor-element.elementor-element-5dddf99 {
+  padding: 4px 2px;
+}
+
+.elementor-2097 .elementor-element.elementor-element-5dddf99 > blockquote {
+  border-left: none !important;
+  padding: 0 0 16px 0 !important;
+  margin: 0 0 18px 0 !important;
+  border-bottom: 1px solid var(--apk-hairline-soft);
+  font-style: normal !important;
+}
+
+.elementor-2097 .elementor-element.elementor-element-5dddf99 > blockquote h6 {
+  font-weight: 600;
+  line-height: 1.7;
+  color: var(--apk-ink);
+}
+
+.elementor-2097 .elementor-element.elementor-element-5dddf99 ol {
+  margin: 0 !important;
+  padding-left: 24px !important;
+  list-style: decimal outside !important;
+}
+
+.elementor-2097 .elementor-element.elementor-element-5dddf99 ol li {
+  margin-bottom: 14px;
+  padding-left: 8px;
+  color: var(--apk-brand);
+  font-weight: 700;
+}
+
+.elementor-2097 .elementor-element.elementor-element-5dddf99 ol li:last-child {
+  margin-bottom: 0;
+}
+
+.elementor-2097 .elementor-element.elementor-element-5dddf99 ol li blockquote {
+  border: none !important;
+  background: transparent !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  font-style: normal !important;
+  box-shadow: none !important;
+}
+
+.elementor-2097 .elementor-element.elementor-element-5dddf99 ol li blockquote h6 {
+  margin: 0 !important;
+  font-size: 15px !important;
+  font-weight: 400 !important;
+  line-height: 1.68 !important;
+  color: var(--apk-text) !important;
+}
+
+/* Crisp editorial tables */
 .entry-content table,
 .site-main table {
   width: 100%;
   border-collapse: collapse;
-  margin: 24px 0;
-  font-size: 15px;
+  margin: 28px 0;
+  font-size: 14.5px;
   background: var(--apk-surface);
-  border: 1px solid var(--apk-border);
-  border-radius: var(--apk-radius-md);
-  overflow: hidden;
+  border-top: 2px solid var(--apk-ink);
+  border-bottom: 1px solid var(--apk-hairline);
 }
 
 .entry-content table thead th,
 .site-main table thead th {
-  background: var(--apk-surface-subtle);
+  background: var(--apk-surface-warm);
   color: var(--apk-ink);
   font-weight: 700;
   text-align: left;
-  padding: 12px 16px;
-  border-bottom: 2px solid var(--apk-border);
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--apk-hairline);
+  letter-spacing: 0.01em;
 }
 
 .entry-content table td,
 .site-main table td {
-  padding: 11px 16px;
-  border-bottom: 1px solid rgba(18, 26, 36, 0.06);
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--apk-hairline-soft);
   vertical-align: top;
-  line-height: 1.55;
+  line-height: 1.58;
 }
 
 .entry-content table tbody tr:hover,
@@ -280,99 +426,287 @@ blockquote p:last-child,
 }
 
 /* --------------------------------------------------------------------------
-   4. Buttons & Interactive Feedback
+   4. Beranda — Blog Cards, Image Accordion & Partner Logos
+   -------------------------------------------------------------------------- */
+.elementskit-post-image-card {
+  border-radius: var(--apk-radius-sharp);
+  border: 1px solid var(--apk-hairline-soft);
+  background: var(--apk-surface);
+  overflow: hidden;
+  transition: border-color var(--apk-ease), box-shadow var(--apk-ease);
+}
+
+.elementskit-post-image-card:hover {
+  border-color: rgba(131, 24, 172, 0.25);
+  box-shadow: var(--apk-shadow-hover);
+}
+
+.elementskit-post-image-card .elementskit-entry-thumb {
+  overflow: hidden;
+}
+
+.elementskit-post-image-card .elementskit-entry-thumb img {
+  transition: transform 0.45s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.elementskit-post-image-card:hover .elementskit-entry-thumb img {
+  transform: scale(1.03);
+}
+
+.ekit-image-accordion .elementskit-image-accordion-wraper {
+  border-radius: var(--apk-radius-sharp);
+  overflow: hidden;
+}
+
+.elementskit-clients-slider .single-client img {
+  transition: opacity var(--apk-ease), transform var(--apk-ease);
+}
+
+.elementskit-clients-slider .single-client:hover img {
+  transform: translateY(-2px);
+}
+
+/* Beranda — Client Logo Slider (48b784aa) uniform card height & clean hover (no corner-jump / pink curtain) */
+.elementor-1180 .elementor-element.elementor-element-48b784aa .elementskit-clients-slider .swiper-wrapper {
+  align-items: stretch;
+  padding: 8px 0 20px 0 !important;
+}
+
+.elementor-1180 .elementor-element.elementor-element-48b784aa .elementskit-clients-slider .swiper-slide,
+.elementor-1180 .elementor-element.elementor-element-48b784aa .elementskit-clients-slider .swiper-slide-inner {
+  height: auto;
+}
+
+.elementor-1180 .elementor-element.elementor-element-48b784aa .elementskit-clients-slider .single-client {
+  position: relative !important;
+  isolation: isolate;
+  height: 140px !important;
+  min-height: 140px !important;
+  max-height: 140px !important;
+  padding: 18px 22px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background-color: #ffffff !important;
+  border: 1px solid var(--apk-hairline);
+  border-radius: var(--apk-radius-soft);
+  box-shadow: none !important;
+  box-sizing: border-box !important;
+  overflow: hidden;
+  transition: border-color var(--apk-ease), box-shadow var(--apk-ease);
+}
+
+/* Restore original smooth upward gradient hover effect */
+.elementor-1180 .elementor-element.elementor-element-48b784aa .elementskit-clients-slider .single-client::before {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  left: 0 !important;
+  top: 100% !important;
+  width: 100% !important;
+  height: 100% !important;
+  background-color: transparent !important;
+  background-image: linear-gradient(315deg, #f2709c 0%, #fe8f75 60%) !important;
+  opacity: 0 !important;
+  z-index: 0 !important;
+  pointer-events: none;
+  transition: top 0.35s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.35s ease !important;
+}
+
+.elementor-1180 .elementor-element.elementor-element-48b784aa .elementskit-clients-slider .single-client:hover {
+  border-color: rgba(242, 112, 156, 0.45) !important;
+  transform: none !important;
+}
+
+.elementor-1180 .elementor-element.elementor-element-48b784aa .elementskit-clients-slider .single-client:hover::before {
+  top: 0 !important;
+  opacity: 1 !important;
+}
+
+.elementor-1180 .elementor-element.elementor-element-48b784aa .elementskit-clients-slider .single-client .content-image {
+  width: 100%;
+  height: 100%;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  position: relative;
+  z-index: 2;
+}
+
+.elementor-1180 .elementor-element.elementor-element-48b784aa .elementskit-clients-slider .single-client .content-image .hover-image {
+  display: none !important;
+}
+
+.elementor-1180 .elementor-element.elementor-element-48b784aa .elementskit-clients-slider .single-client .content-image .main-image {
+  max-height: 92px !important;
+  max-width: 100% !important;
+  width: auto !important;
+  height: auto !important;
+  object-fit: contain !important;
+  margin: 0 auto !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: scale(1) !important;
+  position: static !important;
+  transition: transform 0.3s ease !important;
+}
+
+.elementor-1180 .elementor-element.elementor-element-48b784aa .elementskit-clients-slider .single-client:hover .content-image .main-image {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: scale(1.03) !important;
+}
+
+/* Beranda — "Apa yang kami lakukan?" section (4eb5b04) overflow & spacing fix */
+.elementor-1180 .elementor-element.elementor-element-4eb5b04,
+.elementor-1180 .elementor-element.elementor-element-1b1e523 {
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.elementor-1180 .elementor-element.elementor-element-77da9db {
+  width: 100% !important;
+  max-width: 100% !important;
+  --container-widget-width: 100% !important;
+}
+
+.elementor-1180 .elementor-element.elementor-element-77da9db .sina-title,
+.elementor-1180 .elementor-element.elementor-element-77da9db .sina-title-title,
+.elementor-1180 .elementor-element.elementor-element-77da9db .sina-title-desc,
+.elementor-1180 .elementor-element.elementor-element-4eb5b04 .ekit-heading__description {
+  width: 100%;
+  max-width: 100%;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  box-sizing: border-box;
+}
+
+.elementor-1180 .elementor-element.elementor-element-77da9db .sina-title-title {
+  line-height: 1.28 !important;
+}
+
+.elementor-1180 .elementor-element.elementor-element-b409f06 > .elementor-element-populated {
+  padding: 36px 28px !important;
+}
+
+.elementor-1180 .elementor-element.elementor-element-fdc5b91 > .elementor-element-populated,
+.elementor-1180 .elementor-element.elementor-element-654d26e > .elementor-element-populated,
+.elementor-1180 .elementor-element.elementor-element-3b4c389 > .elementor-element-populated {
+  padding: 28px 24px !important;
+  margin: 16px 0 !important;
+}
+
+.elementor-1180 .elementor-element.elementor-element-4eb5b04 .ekit-heading__description ul {
+  margin: 0 !important;
+  padding-left: 18px !important;
+}
+
+.elementor-1180 .elementor-element.elementor-element-4eb5b04 .ekit-heading__description li {
+  margin-bottom: 10px;
+}
+
+.elementor-1180 .elementor-element.elementor-element-4eb5b04 .ekit-heading__description li:last-child {
+  margin-bottom: 0;
+}
+
+.elementor-1180 .elementor-element.elementor-element-4eb5b04 .ekit-heading__description li p {
+  margin: 0 !important;
+  line-height: 1.65 !important;
+}
+
+/* --------------------------------------------------------------------------
+   5. Buttons — Grounded, Proportionate, Restrained Feedback
    -------------------------------------------------------------------------- */
 .elementor-button,
 .button-primary,
 .sina-contact-btn,
 .wp-block-button__link {
-  border-radius: var(--apk-radius-sm);
+  border-radius: var(--apk-radius-sharp);
   font-weight: 600;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.015em;
 }
 
 .elementor-button:hover,
 .button-primary:hover,
 .sina-contact-btn:hover,
 .wp-block-button__link:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 6px 16px rgba(18, 26, 36, 0.14);
+  filter: brightness(0.94);
+  box-shadow: 0 4px 12px rgba(24, 24, 27, 0.14);
 }
 
 .elementor-button:active,
 .button-primary:active,
 .sina-contact-btn:active,
 .wp-block-button__link:active {
-  transform: translateY(0) scale(0.985);
+  transform: translateY(1px);
+  box-shadow: none;
 }
 
 /* --------------------------------------------------------------------------
-   5. Cards, Archive Posts, Infoboxes, Team Cards & Modals
+   6. Archive Stream, Sidebar & Pagination (Unboxed Editorial Rhythm)
    -------------------------------------------------------------------------- */
-
-/* Archive / blog cards */
 .archive article.post,
 .blog article.post {
-  background: var(--apk-surface);
-  border: 1px solid var(--apk-border);
-  border-radius: var(--apk-radius-md);
-  padding: 20px;
-  margin-bottom: 28px;
-  box-shadow: var(--apk-shadow-xs);
-  transition: transform var(--apk-transition), box-shadow var(--apk-transition), border-color var(--apk-transition);
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--apk-hairline);
+  border-radius: 0;
+  padding: 0 0 32px;
+  margin-bottom: 32px;
+  box-shadow: none;
 }
 
-.archive article.post:hover,
-.blog article.post:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--apk-shadow-sm);
-  border-color: rgba(131, 24, 172, 0.22);
+.archive article.post:last-of-type,
+.blog article.post:last-of-type {
+  border-bottom: none;
 }
 
 .archive article.post .featured-image,
 .archive article.post .feature-image {
-  border-radius: var(--apk-radius-sm);
+  border-radius: var(--apk-radius-sharp);
   overflow: hidden;
-  margin-bottom: 16px;
+  margin-bottom: 18px;
 }
 
 .archive article.post .featured-image img,
 .archive article.post .feature-image img {
-  transition: transform 0.35s ease;
+  transition: transform 0.4s ease;
 }
 
 .archive article.post:hover .featured-image img,
 .archive article.post:hover .feature-image img {
-  transform: scale(1.03);
+  transform: scale(1.02);
 }
 
+/* Editorial micro-label for category — no noisy pill bubble */
 .cat-links a {
   display: inline-block;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  padding: 3px 10px;
-  border-radius: 999px;
-  background: var(--apk-brand-soft);
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
   color: var(--apk-brand);
   text-decoration: none;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
+  padding: 0;
+  background: transparent;
 }
 
 .cat-links a:hover {
-  background: var(--apk-brand);
-  color: #ffffff;
+  color: var(--apk-accent-hover);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
-/* Post prev/next navigation */
+/* Post prev/next navigation — clean hairline split, not heavy cards */
 .post-navigation .nav-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 16px;
+  gap: 24px;
   justify-content: space-between;
-  margin-top: 32px;
+  margin-top: 40px;
   padding-top: 24px;
-  border-top: 1px solid var(--apk-border);
+  border-top: 1px solid var(--apk-hairline);
 }
 
 .post-navigation .nav-links > div {
@@ -381,32 +715,31 @@ blockquote p:last-child,
 
 .post-navigation .nav-links a {
   display: block;
-  padding: 14px 18px;
-  border: 1px solid var(--apk-border);
-  border-radius: var(--apk-radius-md);
-  background: var(--apk-surface);
+  padding: 12px 0;
+  border-bottom: 2px solid transparent;
   color: var(--apk-ink);
+  font-weight: 600;
+  line-height: 1.45;
   text-decoration: none;
-  box-shadow: var(--apk-shadow-xs);
 }
 
 .post-navigation .nav-links a:hover {
-  border-color: var(--apk-brand);
   color: var(--apk-brand);
-  transform: translateY(-2px);
-  box-shadow: var(--apk-shadow-sm);
+  border-bottom-color: var(--apk-brand);
 }
 
-/* Pagination */
+/* Clean square-soft pagination */
 .pagination .page-numbers {
-  border-radius: var(--apk-radius-sm);
-  min-width: 38px;
-  height: 38px;
-  line-height: 38px;
+  border-radius: var(--apk-radius-sharp);
+  min-width: 36px;
+  height: 36px;
+  line-height: 34px;
   text-align: center;
   font-weight: 600;
-  border: 1px solid var(--apk-border);
-  margin: 0 4px;
+  font-size: 14px;
+  border: 1px solid var(--apk-hairline);
+  margin: 0 3px;
+  color: var(--apk-ink);
 }
 
 .pagination .page-numbers.current,
@@ -416,31 +749,55 @@ blockquote p:last-child,
   color: #ffffff;
 }
 
-/* Visi & Misi infobox cards */
+/* Unboxed editorial sidebar — hairline-separated, never competes with article */
+.sidebar .widget {
+  background: transparent;
+  border: none;
+  border-top: 2px solid var(--apk-ink);
+  border-radius: 0;
+  padding: 18px 0 8px;
+  margin-bottom: 32px;
+  box-shadow: none;
+}
+
+.sidebar .widget .widget-title {
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 14px;
+  color: var(--apk-ink);
+}
+
+/* --------------------------------------------------------------------------
+   7. Visi & Misi — Authoritative Statement Panels
+   -------------------------------------------------------------------------- */
 .ekit_global_links .elementskit-infobox,
 .elementskit-infobox {
-  border-radius: var(--apk-radius-lg);
-  box-shadow: var(--apk-shadow-sm);
-  border: 1px solid var(--apk-border);
-  transition: transform var(--apk-transition), box-shadow var(--apk-transition);
+  border-radius: var(--apk-radius-soft);
+  border: 1px solid var(--apk-hairline);
+  border-top: 3px solid var(--apk-brand);
+  box-shadow: none;
+  transition: border-color var(--apk-ease), box-shadow var(--apk-ease);
 }
 
 .ekit_global_links .elementskit-infobox:hover,
 .elementskit-infobox:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--apk-shadow-md);
+  box-shadow: var(--apk-shadow-hover);
 }
 
 .elementskit-infobox .elementskit-info-box-title {
-  margin-bottom: 12px;
-  letter-spacing: -0.01em;
+  margin-bottom: 14px;
+  letter-spacing: -0.015em;
 }
 
 .elementskit-infobox p {
-  line-height: 1.78;
+  line-height: 1.8;
 }
 
-/* Struktur team cards & popup modal */
+/* --------------------------------------------------------------------------
+   8. Struktur — Uniform Editorial Portrait Cards & Refined Modal
+   -------------------------------------------------------------------------- */
 .elementor-1282 .elementor-element.e-con-full.e-parent {
   align-items: flex-start;
 }
@@ -463,19 +820,19 @@ blockquote p:last-child,
   display: flex !important;
   flex-direction: column !important;
   box-sizing: border-box !important;
-  border-radius: var(--apk-radius-lg);
+  border-radius: var(--apk-radius-soft);
   overflow: hidden;
-  border: 1px solid var(--apk-border);
-  box-shadow: var(--apk-shadow-xs);
+  border: 1px solid var(--apk-hairline);
+  box-shadow: none !important;
   background: var(--apk-surface);
-  transition: transform var(--apk-transition), box-shadow var(--apk-transition), border-color var(--apk-transition);
+  transition: border-color var(--apk-ease), box-shadow var(--apk-ease), transform var(--apk-ease);
 }
 
 .elementor-1282 .elementor-widget-elementskit-team .ekit-wid-con .profile-card.ekit-team-style-default:hover,
 .profile-card.ekit-team-style-default:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--apk-shadow-md);
-  border-color: rgba(131, 24, 172, 0.28);
+  transform: translateY(-2px);
+  box-shadow: var(--apk-shadow-hover) !important;
+  border-color: rgba(131, 24, 172, 0.32);
 }
 
 .elementor-1282 .elementor-widget-elementskit-team .ekit-wid-con .profile-card .profile-header.ekit-team-img,
@@ -484,9 +841,9 @@ blockquote p:last-child,
   width: 100% !important;
   height: 210px !important;
   margin: 0 !important;
-  border-radius: 8px !important;
+  border-radius: var(--apk-radius-sharp) !important;
   overflow: hidden !important;
-  background-color: #f6f4f8;
+  background-color: #f4f2f6;
   flex: 0 0 210px !important;
 }
 
@@ -502,7 +859,7 @@ blockquote p:last-child,
 }
 
 .profile-card:hover .profile-header.ekit-team-img img {
-  transform: scale(1.04);
+  transform: scale(1.03);
 }
 
 .elementor-1282 .elementor-widget-elementskit-team .ekit-wid-con .profile-card .profile-body,
@@ -551,48 +908,52 @@ blockquote p:last-child,
   letter-spacing: 0.01em;
 }
 
+/* Struktur Modal */
 .elementskit-team-popup .modal-content {
-  border-radius: var(--apk-radius-lg);
-  border: 1px solid var(--apk-border);
-  box-shadow: 0 20px 56px rgba(18, 26, 36, 0.24);
+  border-radius: var(--apk-radius-overlay);
+  border: 1px solid var(--apk-hairline);
+  box-shadow: 0 22px 52px rgba(24, 24, 27, 0.24);
   overflow: hidden;
 }
 
 .elementskit-team-popup .modal-body {
-  padding: 28px;
+  padding: 30px;
 }
 
 .elementskit-team-popup .ekit-team-modal-img img {
-  border-radius: var(--apk-radius-md);
+  border-radius: var(--apk-radius-sharp);
 }
 
 .elementskit-team-popup .ekit-team-modal-title {
   margin-bottom: 4px;
-  line-height: 1.3;
+  line-height: 1.28;
   color: var(--apk-ink);
+  letter-spacing: -0.015em;
 }
 
 .elementskit-team-popup .ekit-team-modal-position {
   color: var(--apk-brand);
-  font-weight: 600;
-  font-size: 14px;
-  margin-bottom: 14px;
+  font-weight: 700;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 16px;
 }
 
 .elementskit-team-popup .ekit-team-modal-content {
   color: var(--apk-text);
-  line-height: 1.72;
+  line-height: 1.74;
   font-size: 15px;
   margin-bottom: 18px;
 }
 
 .elementskit-team-popup .ekit-team-modal-list {
   padding-top: 14px;
-  border-top: 1px solid var(--apk-border);
+  border-top: 1px solid var(--apk-hairline);
 }
 
 .elementskit-team-popup .ekit-team-modal-list li {
-  font-size: 14.5px;
+  font-size: 14px;
   line-height: 1.6;
 }
 
@@ -607,30 +968,20 @@ blockquote p:last-child,
   text-decoration: underline;
 }
 
-.elementskit-team-popup .ekit-team-modal-close {
-  border-radius: 50%;
-  transition: background-color var(--apk-transition), transform var(--apk-transition);
-}
-
-.elementskit-team-popup .ekit-team-modal-close:hover {
-  transform: rotate(90deg);
-}
-
 /* Pendidikan & Pelatihan card list */
 .ekit-post-list-wrapper.ekit-enabled-bg-img .elementor-icon-list-item a {
-  border-radius: var(--apk-radius-md);
+  border-radius: var(--apk-radius-soft);
   overflow: hidden;
-  box-shadow: var(--apk-shadow-xs);
-  transition: transform var(--apk-transition), box-shadow var(--apk-transition);
+  transition: transform var(--apk-ease), box-shadow var(--apk-ease);
 }
 
 .ekit-post-list-wrapper.ekit-enabled-bg-img .elementor-icon-list-item a:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--apk-shadow-md);
+  transform: translateY(-2px);
+  box-shadow: var(--apk-shadow-hover);
 }
 
 /* --------------------------------------------------------------------------
-   6. Program Tabs (Peningkatan Kapasitas & Kampanye Tematik)
+   9. Program Tabs — Editorial Left-Rail Index (Peningkatan Kapasitas & Kampanye)
    -------------------------------------------------------------------------- */
 .elementor .elementor-widget-elementskit-simple-tab .ekit-wid-con .elementkit-tab-wraper {
   line-height: 1.6;
@@ -638,62 +989,64 @@ blockquote p:last-child,
 
 .elementor .elementor-widget-elementskit-simple-tab .ekit-wid-con .elementkit-tab-wraper.vertical {
   display: flex;
-  align-items: flex-start;
-  gap: 24px;
-  padding: 8px 0 16px;
+  align-items: stretch;
+  gap: 0;
+  padding: 12px 0 24px;
+  border-top: 1px solid var(--apk-hairline);
+  border-bottom: 1px solid var(--apk-hairline);
 }
 
 .elementor .elementor-widget-elementskit-simple-tab .ekit-wid-con .elementkit-tab-wraper.vertical .elementkit-tab-nav {
-  flex: 0 0 300px;
-  max-width: 36%;
+  flex: 0 0 290px;
+  max-width: 34%;
   margin: 0 !important;
-  padding: 0 !important;
+  padding: 8px 0 !important;
   border: none !important;
+  border-right: 1px solid var(--apk-hairline) !important;
   list-style: none;
 }
 
 .elementor .elementor-widget-elementskit-simple-tab .ekit-wid-con .elementkit-tab-wraper.vertical .elementkit-nav-item {
   width: 100%;
-  margin: 0 0 10px 0 !important;
+  margin: 0 !important;
+  border-bottom: 1px solid var(--apk-hairline-soft);
 }
 
 .elementor .elementor-widget-elementskit-simple-tab .ekit-wid-con .elementkit-tab-wraper.vertical .elementkit-nav-item:last-child {
-  margin-bottom: 0 !important;
+  border-bottom: none;
 }
 
 .elementor .elementor-widget-elementskit-simple-tab .ekit-wid-con .elementkit-tab-nav .elementkit-nav-item .elementkit-nav-link {
   font-size: 14.5px !important;
-  font-weight: 600 !important;
-  line-height: 1.45 !important;
-  padding: 14px 18px !important;
-  border-radius: var(--apk-radius-md) !important;
-  border: 1px solid var(--apk-border) !important;
-  background-color: var(--apk-surface) !important;
-  color: var(--apk-ink) !important;
+  font-weight: 500 !important;
+  line-height: 1.48 !important;
+  padding: 15px 20px 15px 18px !important;
+  border-radius: 0 !important;
+  border: none !important;
+  border-left: 3px solid transparent !important;
+  background-color: transparent !important;
+  color: var(--apk-text) !important;
   text-align: left !important;
   justify-content: flex-start !important;
-  box-shadow: var(--apk-shadow-xs);
-  transition: all var(--apk-transition);
+  box-shadow: none !important;
+  transition: background-color var(--apk-ease), color var(--apk-ease), border-color var(--apk-ease);
 }
 
 .elementor .elementor-widget-elementskit-simple-tab .ekit-wid-con .elementkit-tab-nav .elementkit-nav-item .elementkit-nav-link:hover {
-  border-color: var(--apk-brand) !important;
-  color: var(--apk-brand) !important;
   background-color: var(--apk-brand-soft) !important;
-  transform: translateX(2px);
+  color: var(--apk-brand) !important;
 }
 
 .elementor .elementor-widget-elementskit-simple-tab .ekit-wid-con .elementkit-tab-nav .elementkit-nav-item .elementkit-nav-link.active,
 .elementor .elementor-widget-elementskit-simple-tab .ekit-wid-con .elementkit-tab-nav .elementkit-nav-item .elementkit-nav-link.active:hover {
-  border-color: var(--apk-brand) !important;
-  background-color: var(--apk-brand) !important;
-  color: #ffffff !important;
-  box-shadow: 0 6px 18px rgba(131, 24, 172, 0.24);
-  transform: none;
+  border-left: 3px solid var(--apk-brand) !important;
+  background-color: var(--apk-lavender-tint) !important;
+  color: #4f0c69 !important;
+  font-weight: 700 !important;
 }
 
 .elementor .elementor-widget-elementskit-simple-tab .ekit-wid-con .elementkit-tab-nav .elementkit-nav-item .elementkit-nav-link.active .elementskit-tab-title {
-  color: #ffffff !important;
+  color: #4f0c69 !important;
 }
 
 .elementor .elementor-widget-elementskit-simple-tab .ekit-wid-con .elementkit-tab-content {
@@ -702,15 +1055,15 @@ blockquote p:last-child,
 }
 
 .elementor .elementor-widget-elementskit-simple-tab .ekit-wid-con .tab-content .tab-pane {
-  background-color: var(--apk-surface) !important;
-  border: 1px solid var(--apk-border) !important;
-  border-radius: var(--apk-radius-lg) !important;
-  padding: 28px 32px !important;
-  min-height: 200px;
-  box-shadow: var(--apk-shadow-sm);
+  background-color: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 20px 8px 20px 36px !important;
+  min-height: 210px;
+  box-shadow: none !important;
   color: var(--apk-text) !important;
   font-size: 15.5px;
-  line-height: 1.78;
+  line-height: 1.8;
 }
 
 .elementor .elementor-widget-elementskit-simple-tab .ekit-wid-con .tab-content .tab-pane p:last-child {
@@ -718,14 +1071,14 @@ blockquote p:last-child,
 }
 
 /* --------------------------------------------------------------------------
-   7. Forms, Inputs & Embedded Maps (Kontak & Beranda)
+   10. Kontak — Grounded Form + Full-Height Aligned Google Map
    -------------------------------------------------------------------------- */
 .sina-contact-form.apk-static-contact-form {
   background: var(--apk-surface);
   padding: 28px;
-  border-radius: var(--apk-radius-lg);
-  border: 1px solid var(--apk-border);
-  box-shadow: var(--apk-shadow-sm);
+  border-radius: var(--apk-radius-soft);
+  border: 1px solid var(--apk-hairline);
+  box-shadow: none;
 }
 
 .sina-contact-form .sina-input-field,
@@ -735,14 +1088,14 @@ blockquote p:last-child,
 .entry-content textarea,
 .entry-content select {
   width: 100%;
-  border: 1px solid #d4d8e0 !important;
-  border-radius: var(--apk-radius-sm) !important;
-  padding: 12px 15px !important;
-  font-size: 15px !important;
+  border: 1px solid #cfd4dc !important;
+  border-radius: var(--apk-radius-sharp) !important;
+  padding: 11px 14px !important;
+  font-size: 14.5px !important;
   line-height: 1.5 !important;
   color: var(--apk-ink) !important;
   background-color: #ffffff !important;
-  margin-bottom: 16px !important;
+  margin-bottom: 14px !important;
   box-sizing: border-box;
 }
 
@@ -752,7 +1105,7 @@ blockquote p:last-child,
 }
 
 .sina-contact-form .sina-input-field:hover {
-  border-color: #aeb6c4 !important;
+  border-color: #9fa8b6 !important;
 }
 
 .sina-contact-form .sina-input-field:focus,
@@ -768,25 +1121,44 @@ blockquote p:last-child,
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 46px;
-  padding: 12px 28px !important;
-  border-radius: var(--apk-radius-sm) !important;
-  font-size: 15px !important;
+  min-height: 44px;
+  padding: 11px 26px !important;
+  border-radius: var(--apk-radius-sharp) !important;
+  font-size: 14.5px !important;
   font-weight: 600 !important;
   border: none;
   cursor: pointer;
 }
 
-.sina-contact-form .sina-contact-btn:hover {
-  filter: brightness(0.95);
+/* Google Maps wrapper frame — keep iframe itself borderless & 100% full-bleed */
+.elementor-widget-google_maps .elementor-custom-embed {
+  position: relative;
+  width: 100%;
+  border-radius: var(--apk-radius-soft);
+  border: 1px solid var(--apk-hairline);
+  overflow: hidden;
+  line-height: 0;
+  background-color: #eaeef2;
 }
 
-/* Google Maps iframe container polish */
 .elementor-widget-google_maps iframe {
-  border-radius: var(--apk-radius-lg);
-  border: 1px solid var(--apk-border);
-  box-shadow: var(--apk-shadow-sm);
-  display: block;
+  width: 100% !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.elementor-1180 .elementor-element.elementor-element-a77fe63 .elementor-custom-embed {
+  height: 360px;
+}
+
+.elementor-1180 .elementor-element.elementor-element-a77fe63 .elementor-custom-embed iframe {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
 }
 
 /* Kontak page: match Google Map height 100% to Contact Form height */
@@ -794,7 +1166,7 @@ blockquote p:last-child,
   align-items: stretch !important;
   gap: 24px !important;
   padding-top: 8px;
-  padding-bottom: 16px;
+  padding-bottom: 20px;
 }
 
 @media (min-width: 768px) {
@@ -851,7 +1223,7 @@ blockquote p:last-child,
 }
 
 /* --------------------------------------------------------------------------
-   8. Footer & Back-to-Top Polish (Preserving #d4bbdd Lavender Palette)
+   11. Footer & Bottom Bar (Preserving #d4bbdd Lavender & #000000d9 Dark Bar)
    -------------------------------------------------------------------------- */
 .site-footer .top-footer {
   padding-top: 52px;
@@ -863,17 +1235,17 @@ blockquote p:last-child,
 }
 
 .site-footer .widget .widget-title {
-  font-size: 17px;
+  font-size: 15.5px;
   font-weight: 700;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.02em;
   margin-bottom: 16px;
   padding-bottom: 8px;
-  border-bottom: 2px solid rgba(131, 24, 172, 0.25);
+  border-bottom: 1.5px solid rgba(24, 24, 27, 0.22);
   display: inline-block;
 }
 
 .site-footer .wp-block-paragraph {
-  line-height: 1.7;
+  line-height: 1.72;
   font-size: 14.5px;
 }
 
@@ -891,43 +1263,41 @@ blockquote p:last-child,
   font-size: 14.5px;
   font-weight: 500;
   text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+  display: inline-block;
 }
 
 .site-footer .wp-block-categories-list li a:hover {
   color: var(--apk-brand);
-  transform: translateX(3px);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
-/* Donate button in footer */
+/* Footer Donate CTA */
 .site-footer .apk-donate-cta a {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   background-color: var(--apk-gold);
-  color: #1a1a1a;
+  color: #18181b;
   font-weight: 700;
-  padding: 11px 20px;
-  border-radius: var(--apk-radius-sm);
+  padding: 10px 18px;
+  border-radius: var(--apk-radius-sharp);
   text-decoration: none;
   font-size: 14px;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
 }
 
 .site-footer .apk-donate-cta a:hover {
   background-color: var(--apk-gold-hover);
   color: #111111;
-  transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
 }
 
 .site-footer .apk-donate-cta a:active {
-  transform: translateY(0) scale(0.98);
+  transform: translateY(1px);
 }
 
-/* Social icons in bottom footer (dark #000000d9 surface) */
+/* Bottom footer dark bar & social icons */
 .bottom-footer {
   padding-top: 24px;
   padding-bottom: 24px;
@@ -938,9 +1308,9 @@ blockquote p:last-child,
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 12px;
+  gap: 10px;
   padding: 0;
-  margin: 0 0 16px;
+  margin: 0 0 14px;
   list-style: none;
 }
 
@@ -952,13 +1322,13 @@ blockquote p:last-child,
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
-  background-color: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  background-color: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   color: #ffffff;
-  font-size: 16px;
+  font-size: 15px;
 }
 
 .bottom-footer .social-profile .social-group li a i {
@@ -973,11 +1343,10 @@ blockquote p:last-child,
   border-color: var(--apk-brand);
   color: #ffffff;
   transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(131, 24, 172, 0.4);
 }
 
 .bottom-footer .site-info {
-  font-size: 13.5px;
+  font-size: 13px;
   color: #d4d4d8;
 }
 
@@ -990,7 +1359,7 @@ blockquote p:last-child,
   color: var(--apk-lavender);
 }
 
-/* Back to top button — aligned cleanly above floating Translate FAB */
+/* Back to top — cleanly stacked above circular Translate FAB */
 #back-to-top {
   bottom: 84px !important;
   right: 28px !important;
@@ -999,17 +1368,18 @@ blockquote p:last-child,
 
 #back-to-top a {
   border-radius: 50%;
-  box-shadow: var(--apk-shadow-sm);
+  border: 1px solid var(--apk-hairline);
+  box-shadow: 0 2px 10px rgba(24, 24, 27, 0.1);
 }
 
 #back-to-top a:hover {
   background-color: var(--apk-brand);
+  border-color: var(--apk-brand);
   color: #ffffff;
-  transform: translateY(-2px);
 }
 
 /* --------------------------------------------------------------------------
-   8b. Floating Circular Translate Button & Language Dropdown (GTranslate)
+   12. Floating Circular Translate Button & Language Popover (Flat, Crisp)
    -------------------------------------------------------------------------- */
 .gtranslate_wrapper .gt_switcher_wrapper.apk-gt-host {
   bottom: 22px !important;
@@ -1040,25 +1410,25 @@ blockquote p:last-child,
 
 .apk-gt-fab {
   position: relative;
-  width: 52px;
-  height: 52px;
+  width: 50px;
+  height: 50px;
   padding: 0;
   border-radius: 50%;
-  border: 2px solid rgba(255, 255, 255, 0.28);
-  background: linear-gradient(135deg, #8318ac 0%, #631083 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
+  background-color: var(--apk-brand);
   color: #ffffff;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 8px 24px rgba(131, 24, 172, 0.34), 0 2px 8px rgba(0, 0, 0, 0.16);
-  transition: transform var(--apk-transition), box-shadow var(--apk-transition), background var(--apk-transition);
+  box-shadow: 0 4px 16px rgba(24, 24, 27, 0.22);
+  transition: background-color var(--apk-ease), transform var(--apk-ease), box-shadow var(--apk-ease);
 }
 
 .apk-gt-fab:hover {
-  transform: translateY(-2px) scale(1.04);
-  box-shadow: 0 12px 28px rgba(131, 24, 172, 0.44), 0 4px 12px rgba(0, 0, 0, 0.18);
-  background: linear-gradient(135deg, #931ec0 0%, #6d1291 100%);
+  background-color: var(--apk-brand-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(24, 24, 27, 0.26);
 }
 
 .apk-gt-fab:active {
@@ -1066,51 +1436,52 @@ blockquote p:last-child,
 }
 
 .apk-gt-widget.is-open .apk-gt-fab {
-  box-shadow: 0 0 0 4px rgba(131, 24, 172, 0.22), 0 10px 26px rgba(131, 24, 172, 0.42);
+  background-color: var(--apk-brand-dark);
+  box-shadow: 0 0 0 3px var(--apk-brand-ring), 0 6px 18px rgba(24, 24, 27, 0.22);
 }
 
 .apk-gt-badge {
   position: absolute;
   top: -3px;
   right: -3px;
-  min-width: 21px;
-  height: 18px;
-  padding: 0 5px;
+  min-width: 20px;
+  height: 17px;
+  padding: 0 4px;
   border-radius: 999px;
   background: #ffffff;
   color: var(--apk-brand);
   border: 1.5px solid var(--apk-brand);
-  font-size: 9.5px;
+  font-size: 9px;
   font-weight: 800;
-  line-height: 15px;
+  line-height: 14px;
   letter-spacing: 0.03em;
   text-align: center;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+  box-shadow: 0 1px 4px rgba(24, 24, 27, 0.18);
   pointer-events: none;
 }
 
 .apk-gt-menu {
   position: absolute;
   right: 0;
-  bottom: 64px;
-  width: 232px;
+  bottom: 62px;
+  width: 224px;
   background: #ffffff;
-  border: 1px solid rgba(18, 26, 36, 0.11);
-  border-radius: 14px;
-  box-shadow: 0 18px 44px rgba(18, 26, 36, 0.18), 0 4px 14px rgba(131, 24, 172, 0.08);
+  border: 1px solid var(--apk-hairline);
+  border-radius: var(--apk-radius-overlay);
+  box-shadow: var(--apk-shadow-overlay);
   overflow: hidden;
   opacity: 0;
   visibility: hidden;
-  transform: translateY(10px) scale(0.96);
+  transform: translateY(8px);
   transform-origin: bottom right;
   pointer-events: none;
-  transition: opacity 0.2s ease, transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.2s ease;
+  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
 }
 
 .apk-gt-widget.is-open .apk-gt-menu {
   opacity: 1;
   visibility: visible;
-  transform: translateY(0) scale(1);
+  transform: translateY(0);
   pointer-events: auto;
 }
 
@@ -1118,13 +1489,14 @@ blockquote p:last-child,
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 11px 14px;
-  background: #faf7fc;
-  border-bottom: 1px solid rgba(131, 24, 172, 0.12);
+  padding: 10px 14px;
+  background: var(--apk-surface-warm);
+  border-bottom: 1px solid var(--apk-hairline-soft);
   color: var(--apk-ink);
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 700;
-  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
 }
 
 .apk-gt-header-icon {
@@ -1134,23 +1506,23 @@ blockquote p:last-child,
 }
 
 .apk-gt-header-icon svg {
-  width: 16px;
-  height: 16px;
+  width: 15px;
+  height: 15px;
 }
 
 .apk-gt-list {
-  max-height: 280px;
+  max-height: 272px;
   overflow-y: auto;
-  padding: 6px;
+  padding: 4px 0;
 }
 
 .apk-gt-list::-webkit-scrollbar {
-  width: 5px;
+  width: 4px;
 }
 
 .apk-gt-list::-webkit-scrollbar-thumb {
-  background: rgba(131, 24, 172, 0.22);
-  border-radius: 999px;
+  background: rgba(24, 24, 27, 0.18);
+  border-radius: 4px;
 }
 
 .apk-gt-item {
@@ -1158,16 +1530,16 @@ blockquote p:last-child,
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 9px 10px;
+  padding: 9px 14px;
   border: none;
-  border-radius: 8px;
+  border-left: 2.5px solid transparent;
   background: transparent;
   color: var(--apk-text);
   font-size: 13.5px;
   font-weight: 500;
   text-align: left;
   cursor: pointer;
-  transition: background-color 0.16s ease, color 0.16s ease;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
 .apk-gt-item:hover {
@@ -1176,30 +1548,25 @@ blockquote p:last-child,
 }
 
 .apk-gt-item.is-active {
-  background: rgba(131, 24, 172, 0.12);
-  color: var(--apk-brand);
+  background: var(--apk-lavender-tint);
+  border-left-color: var(--apk-brand);
+  color: #4f0c69;
   font-weight: 700;
 }
 
 .apk-gt-code {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 28px;
-  height: 22px;
-  padding: 0 5px;
-  border-radius: 6px;
-  background: #f2eef6;
-  color: var(--apk-brand);
-  font-size: 10.5px;
-  font-weight: 800;
-  letter-spacing: 0.04em;
+  display: inline-block;
+  min-width: 24px;
+  color: var(--apk-muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
   flex-shrink: 0;
 }
 
+.apk-gt-item:hover .apk-gt-code,
 .apk-gt-item.is-active .apk-gt-code {
-  background: var(--apk-brand);
-  color: #ffffff;
+  color: var(--apk-brand);
 }
 
 .apk-gt-name {
@@ -1213,7 +1580,6 @@ blockquote p:last-child,
   opacity: 0;
   color: var(--apk-brand);
   flex-shrink: 0;
-  transition: opacity 0.16s ease;
 }
 
 .apk-gt-item.is-active .apk-gt-check {
@@ -1221,84 +1587,480 @@ blockquote p:last-child,
 }
 
 /* --------------------------------------------------------------------------
-   9. Sidebar Widgets Polish
+   13. Responsive Polish (Tablet <= 1024px / <= 991px & Mobile <= 767px)
    -------------------------------------------------------------------------- */
-.sidebar .widget {
-  background: var(--apk-surface);
-  border: 1px solid var(--apk-border);
-  border-radius: var(--apk-radius-md);
-  padding: 20px;
-  margin-bottom: 24px;
-  box-shadow: var(--apk-shadow-xs);
+/* Keep desktop sticky logo consistent (prevent Bosa 120px blow-up on scroll) */
+header.site-header.sticky-header .site-branding > a {
+  max-width: 60px !important;
 }
 
-.sidebar .widget .widget-title {
-  font-size: 16px;
-  font-weight: 700;
-  margin-bottom: 14px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--apk-border);
+header.site-header .site-branding #headerLogo {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  display: block;
 }
 
-/* --------------------------------------------------------------------------
-   10. Responsive Polish (Tablet & Mobile)
-   -------------------------------------------------------------------------- */
 @media (max-width: 1024px) {
   .wrap-detail-page {
-    padding-top: 24px;
-    padding-bottom: 40px;
+    padding-top: 26px;
+    padding-bottom: 44px;
   }
 
   .sina-contact-form.apk-static-contact-form {
     padding: 22px;
   }
+
+  .elementor-3622 .elementor-element.elementor-element-1f1137b6 {
+    width: 100% !important;
+    --width: 100% !important;
+  }
+
+  .elementor-1180 .elementor-element.elementor-element-e07d454 {
+    --padding-top: 56px !important;
+    --padding-bottom: 56px !important;
+    --padding-left: 24px !important;
+    --padding-right: 24px !important;
+    gap: 24px !important;
+  }
+}
+
+/* Tablet & Mobile Header / Compact Logo / Clean Slicknav Drawer */
+@media (max-width: 991px) {
+  .site-header.header-two:not(.sticky-header) .header-image-wrap,
+  .site-header.header-two .bottom-header.header-image-wrap,
+  .site-header.header-two.sticky-header .bottom-header {
+    height: auto !important;
+    min-height: 60px !important;
+    padding: 8px 0 !important;
+    background-color: #ffffff;
+    overflow: visible !important;
+  }
+
+  .site-header.header-two .bottom-header .col-lg-3 {
+    position: relative;
+    min-height: 46px;
+    display: flex;
+    align-items: center;
+  }
+
+  header.site-header .site-branding,
+  header.site-header.sticky-header .site-branding {
+    margin: 0 !important;
+    padding: 0 !important;
+    text-align: left !important;
+  }
+
+  header.site-header .site-branding > a,
+  header.site-header.sticky-header .site-branding > a {
+    max-width: 48px !important;
+    width: 48px !important;
+    display: inline-flex !important;
+    align-items: center;
+    margin: 0 !important;
+  }
+
+  header.site-header .site-branding #headerLogo,
+  header.site-header.sticky-header .site-branding #headerLogo {
+    max-width: 48px !important;
+    max-height: 48px !important;
+    width: auto !important;
+    height: auto !important;
+  }
+
+  .header-two .mobile-menu-container {
+    position: static;
+    margin-left: auto;
+  }
+
+  .header-two .mobile-menu-container .slicknav_menu {
+    position: static;
+  }
+
+  .header-two .mobile-menu-container .slicknav_menu .slicknav_btn {
+    position: absolute !important;
+    top: 50% !important;
+    right: 15px !important;
+    transform: translateY(-50%) !important;
+    margin: 0 !important;
+    padding: 7px 10px !important;
+    border-radius: var(--apk-radius-sharp);
+    border: 1px solid var(--apk-hairline);
+    background-color: var(--apk-surface) !important;
+    display: inline-flex !important;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .header-two .mobile-menu-container .slicknav_menu .slicknav_menutxt {
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.04em;
+    color: var(--apk-ink) !important;
+  }
+
+  .header-two .mobile-menu-container .slicknav_menu .slicknav_icon {
+    margin: 0 !important;
+  }
+
+  .header-two .mobile-menu-container .slicknav_nav {
+    position: absolute !important;
+    top: calc(100% + 8px) !important;
+    left: 15px !important;
+    right: 15px !important;
+    width: auto !important;
+    margin: 0 !important;
+    background: #ffffff !important;
+    border: 1px solid var(--apk-hairline);
+    border-radius: var(--apk-radius-soft);
+    box-shadow: var(--apk-shadow-overlay);
+    overflow: hidden;
+    z-index: 905 !important;
+  }
+
+  .header-two .mobile-menu-container .slicknav_nav li {
+    border-top: 1px solid var(--apk-hairline-soft) !important;
+  }
+
+  .header-two .mobile-menu-container .slicknav_nav > li:first-child {
+    border-top: none !important;
+  }
+
+  .header-two .mobile-menu-container .slicknav_nav a {
+    padding: 12px 16px !important;
+    font-size: 14.5px !important;
+    font-weight: 600 !important;
+    line-height: 1.4 !important;
+    color: var(--apk-ink) !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+  }
+
+  .header-two .mobile-menu-container .slicknav_nav a:hover,
+  .header-two .mobile-menu-container .slicknav_nav .current-menu-item > a {
+    background-color: var(--apk-brand-soft) !important;
+    color: var(--apk-brand) !important;
+  }
+
+  .header-two .mobile-menu-container .slicknav_nav ul.sub-menu {
+    margin: 0 !important;
+    background: var(--apk-surface-warm);
+  }
+
+  .header-two .mobile-menu-container .slicknav_nav ul.sub-menu a {
+    padding-left: 28px !important;
+    font-weight: 500 !important;
+    font-size: 14px !important;
+  }
+
+  .sidebar.left-sidebar {
+    margin-top: 28px;
+  }
 }
 
 @media (max-width: 767px) {
+  /* Extra-compact mobile logo & header bar */
+  .site-header.header-two:not(.sticky-header) .header-image-wrap,
+  .site-header.header-two .bottom-header.header-image-wrap,
+  .site-header.header-two.sticky-header .bottom-header {
+    min-height: 54px !important;
+    padding: 6px 0 !important;
+  }
+
+  .site-header.header-two .bottom-header .col-lg-3 {
+    min-height: 42px;
+  }
+
+  header.site-header .site-branding > a,
+  header.site-header.sticky-header .site-branding > a {
+    max-width: 40px !important;
+    width: 40px !important;
+  }
+
+  header.site-header .site-branding #headerLogo,
+  header.site-header.sticky-header .site-branding #headerLogo {
+    max-width: 40px !important;
+    max-height: 40px !important;
+  }
+
+  /* General mobile container spacing & typography */
   .wrap-detail-page {
     padding-top: 18px;
-    padding-bottom: 32px;
+    padding-bottom: 36px;
   }
 
   .page-title.entry-title,
   .entry-header .entry-title {
-    font-size: 24px;
+    font-size: 22px;
     line-height: 1.3;
+    margin-bottom: 14px;
   }
 
-  /* Stack vertical program tabs cleanly on mobile */
-  .elementor .elementor-widget-elementskit-simple-tab .ekit-wid-con .elementkit-tab-wraper.vertical {
-    flex-direction: column;
-    gap: 16px;
+  .sina-title .sina-title-title,
+  .elementskit-section-title-wraper .elementskit-section-title {
+    font-size: 23px !important;
+    line-height: 1.3 !important;
   }
 
-  .elementor .elementor-widget-elementskit-simple-tab .ekit-wid-con .elementkit-tab-wraper.vertical .elementkit-tab-nav {
-    flex: 1 1 100% !important;
+  .sina-title .sina-title-subtitle {
+    font-size: 17px !important;
+    line-height: 1.4 !important;
+  }
+
+  .sina-title,
+  .sina-title .sina-title-desc,
+  .elementor-widget-text-editor {
+    text-align: left !important;
+    font-size: 15px !important;
+    line-height: 1.72 !important;
+  }
+
+  .elementor-widget-spacer .elementor-spacer-inner {
+    max-height: 24px;
+  }
+
+  /* Profil (elementor-2097) — collapse repeat(2, 1fr) giant gap above .apk-is-21 */
+  .elementor-2097 .elementor-element.elementor-element-f0f0b3a,
+  .elementor-2097 .elementor-element.elementor-element-f0f0b3a > .e-con-inner {
+    --e-con-grid-template-rows: auto auto !important;
+    grid-template-rows: auto auto !important;
+    row-gap: 14px !important;
+    --row-gap: 14px !important;
+    padding-top: 8px !important;
+    padding-bottom: 12px !important;
+  }
+
+  .elementor-2097 .elementor-element.elementor-element-35ca9f4,
+  .elementor-2097 .elementor-element.elementor-element-17da2ea {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .elementor-2097 .elementor-element.elementor-element-35ca9f4 .elementor-widget-container,
+  .elementor-2097 .elementor-element.elementor-element-17da2ea .elementor-widget-container {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .elementor-2097 .elementor-element.elementor-element-17da2ea .sina-title-title,
+  .elementor-2097 .elementor-element.elementor-element-17da2ea .apk-is-21 {
+    margin-top: 0 !important;
+    font-size: 15px !important;
+    line-height: 1.74 !important;
+    font-weight: 400 !important;
+  }
+
+  .elementor-2097 .elementor-element.elementor-element-e18c553 > .elementor-element-populated {
+    padding: 24px 22px !important;
+    margin: 0 4px !important;
+  }
+
+  /* Beranda (elementor-1180) mobile fixes */
+  .elementor-1180 .elementor-element.elementor-element-bd17463 {
+    padding: 56px 16px 68px 16px !important;
+  }
+
+  .elementor-1180 .elementor-element.elementor-element-fede8a2 .elementor-heading-title {
+    font-size: 26px !important;
+    line-height: 1.26 !important;
+    letter-spacing: -0.02em !important;
+  }
+
+  .elementor-1180 .elementor-element.elementor-element-3b60c91 .sina-slider-content {
+    height: auto !important;
+    min-height: 250px !important;
+    padding: 42px 18px !important;
+  }
+
+  .elementor-1180 .elementor-element.elementor-element-77da9db {
+    width: 100% !important;
     max-width: 100% !important;
-    width: 100%;
-    margin-right: 0 !important;
+    --container-widget-width: 100% !important;
   }
 
-  .elementor .elementor-widget-elementskit-simple-tab .ekit-wid-con .tab-content .tab-pane {
-    padding: 20px !important;
-    min-height: 140px;
+  .elementor-1180 .elementor-element.elementor-element-b409f06,
+  .elementor-1180 .elementor-element.elementor-element-fdc5b91,
+  .elementor-1180 .elementor-element.elementor-element-654d26e,
+  .elementor-1180 .elementor-element.elementor-element-3b4c389 {
+    width: 100% !important;
+    max-width: 100% !important;
   }
 
-  .sina-contact-form.apk-static-contact-form {
-    padding: 18px;
+  .elementor-1180 .elementor-element.elementor-element-b409f06 > .elementor-element-populated,
+  .elementor-1180 .elementor-element.elementor-element-fdc5b91 > .elementor-element-populated,
+  .elementor-1180 .elementor-element.elementor-element-654d26e > .elementor-element-populated,
+  .elementor-1180 .elementor-element.elementor-element-3b4c389 > .elementor-element-populated {
+    padding: 22px 20px !important;
+    margin: 0 !important;
+    border-width: 0 0 1px 0 !important;
+    border-radius: 0 !important;
   }
 
-  .sina-contact-form .sina-contact-btn {
-    width: 100%;
+  .elementor-1180 .elementor-element.elementor-element-3b4c389 > .elementor-element-populated {
+    border-bottom: none !important;
   }
 
-  .elementor-1288 .elementor-element-2e0776f .elementor-custom-embed iframe {
-    min-height: 360px !important;
-    height: 360px !important;
+  .elementor-1180 .elementor-element.elementor-element-2646d3b9 .elementskit-section-title-wraper .elementskit-section-title {
+    font-size: 24px !important;
   }
 
-  .elementskit-team-popup .modal-body {
-    padding: 20px;
+  /* Stack Beranda Image Accordion (elementor-element-727d90f) cleanly on mobile */
+  .elementor-1180 .elementor-element.elementor-element-a4ad901 {
+    width: 100% !important;
+    max-width: 100% !important;
+    --width: 100% !important;
+  }
+
+  .elementor-1180 .elementor-element.elementor-element-727d90f .ekit-wid-con .elementskit-image-accordion-wraper,
+  .ekit-wid-con .elementskit-image-accordion-wraper {
+    flex-direction: column !important;
+    height: auto !important;
+    min-height: auto !important;
+    overflow: visible !important;
+    gap: 12px !important;
+  }
+
+  .elementor-1180 .elementor-element.elementor-element-727d90f .elementskit-single-image-accordion,
+  .ekit-wid-con .elementskit-image-accordion-wraper .elementskit-single-image-accordion {
+    width: 100% !important;
+    height: 220px !important;
+    min-height: 220px !important;
+    max-height: 220px !important;
+    flex: none !important;
+    margin: 0 !important;
+    align-items: flex-end !important;
+    background-size: cover !important;
+    background-position: center center !important;
+    border-radius: var(--apk-radius-soft) !important;
+    overflow: hidden !important;
+  }
+
+  .elementor-1180 .elementor-element.elementor-element-727d90f .elementskit-single-image-accordion::before,
+  .ekit-wid-con .elementskit-image-accordion-wraper .elementskit-single-image-accordion::before {
+    top: 0 !important;
+    opacity: 0.9 !important;
+    background: linear-gradient(0deg, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0.22) 55%, rgba(0, 0, 0, 0) 100%) !important;
+  }
+
+  .elementor-1180 .elementor-element.elementor-element-727d90f .elementskit-single-image-accordion .elementskit-accordion-content {
+    padding: 16px 18px !important;
+    width: 100% !important;
+    text-align: left !important;
+    position: relative;
+    z-index: 2;
+  }
+
+  .elementor-1180 .elementor-element.elementor-element-727d90f .elementskit-single-image-accordion .elementskit-accordion-title-wraper {
+    margin: 0 !important;
+    top: 0 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+
+  .elementor-1180 .elementor-element.elementor-element-727d90f .elementskit-image-accordion-wraper .elementskit-accordion-title-wraper .elementskit-accordion-title {
+    font-size: 14px !important;
+    line-height: 1.48 !important;
+    color: #ffffff !important;
+    display: block;
+  }
+
+  .ekit-image-accordion-click .ekit-wid-con .elementskit-image-accordion-wraper .elementskit-single-image-accordion--input:checked + label,
+  .ekit-image-accordion-hover .ekit-wid-con .elementskit-image-accordion-wraper .elementskit-single-image-accordion--input:checked + label {
+    height: 220px !important;
+    min-height: 220px !important;
+    flex: none !important;
+  }
+
+  .elementskit-blog-posts .post-item {
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: 0 0 100% !important;
+  }
+
+  /* Beranda Wilayah Kerja + Borneo Maps section (e07d454) — fix 120px side padding & 288px map crop */
+  .elementor-1180 .elementor-element.elementor-element-e07d454 {
+    --padding-top: 40px !important;
+    --padding-bottom: 40px !important;
+    --padding-left: 16px !important;
+    --padding-right: 16px !important;
+    --flex-direction: column !important;
+    flex-direction: column !important;
+    gap: 20px !important;
+  }
+
+  .elementor-1180 .elementor-element.elementor-element-f0c619a,
+  .elementor-1180 .elementor-element.elementor-element-b591b8f,
+  .elementor-1180 .elementor-element.elementor-element-f7c2d1c,
+  .elementor-1180 .elementor-element.elementor-element-a77fe63 {
+    width: 100% !important;
+    max-width: 100% !important;
+    --width: 100% !important;
+    --container-widget-width: 100% !important;
+  }
+
+  .elementor-1180 .elementor-element.elementor-element-a77fe63 .elementor-custom-embed {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 300px !important;
+    min-height: 300px !important;
+  }
+
+  .elementor-1180 .elementor-element.elementor-element-a77fe63 .elementor-custom-embed iframe {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 100% !important;
+  }
+
+  /* Beranda Client Logo section (3328f925 / 48b784aa) uniform mobile height */
+  .elementor-1180 .elementor-element.elementor-element-3328f925 {
+    --padding-top: 48px !important;
+    --padding-bottom: 64px !important;
+    --padding-left: 16px !important;
+    --padding-right: 16px !important;
+  }
+
+  .elementor-1180 .elementor-element.elementor-element-48b784aa .elementskit-clients-slider .single-client {
+    height: 150px !important;
+    min-height: 150px !important;
+    max-height: 150px !important;
+  }
+
+  /* Visi & Misi (elementor-2537) mobile fixes */
+  .elementor-2537 .elementor-element.elementor-element-216d0178 {
+    --padding-top: 24px !important;
+    --padding-bottom: 24px !important;
+  }
+
+  .elementor-2537 .elementor-element.elementor-element-4bfe8aa9 {
+    flex-direction: column !important;
+    --flex-direction: column !important;
+    gap: 18px !important;
+  }
+
+  .elementor-2537 .elementor-element.elementor-element-59c3f510,
+  .elementor-2537 .elementor-element.elementor-element-2d6ae15e {
+    width: 100% !important;
+    max-width: 100% !important;
+    --container-widget-width: 100% !important;
+  }
+
+  .elementor-2537 .elementor-element.elementor-element-59c3f510 .elementskit-infobox,
+  .elementor-2537 .elementor-element.elementor-element-2d6ae15e .elementskit-infobox {
+    padding: 26px 20px !important;
+  }
+
+  /* Struktur (elementor-1282) mobile fixes — hide empty filler cols & neat centered cards */
+  .elementor-1282 .e-con-child:empty {
+    display: none !important;
+  }
+
+  .elementor-1282 .elementor-element.e-con-full.e-parent {
+    width: 100% !important;
+    --width: 100% !important;
+    gap: 16px !important;
   }
 
   .elementor-1282 .elementor-widget-elementskit-team .ekit-wid-con .profile-card.ekit-team-style-default {
@@ -1319,20 +2081,126 @@ blockquote p:last-child,
     flex: 0 0 104px !important;
   }
 
-  .site-footer .top-footer {
-    padding-top: 36px;
-    padding-bottom: 24px;
+  .elementskit-team-popup .modal-body {
+    padding: 20px;
   }
 
-  .slicknav_nav a {
-    padding: 11px 14px !important;
-    font-size: 15px;
-    line-height: 1.4;
+  /* Program vertical tabs (Peningkatan Kapasitas & Kampanye Tematik) */
+  .elementor .elementor-widget-elementskit-simple-tab .ekit-wid-con .elementkit-tab-wraper.vertical {
+    flex-direction: column;
+    border-top: none;
+  }
+
+  .elementor .elementor-widget-elementskit-simple-tab .ekit-wid-con .elementkit-tab-wraper.vertical .elementkit-tab-nav {
+    flex: 1 1 100% !important;
+    max-width: 100% !important;
+    width: 100%;
+    border-right: none !important;
+    border-bottom: 1px solid var(--apk-hairline) !important;
+    padding: 0 0 8px 0 !important;
+  }
+
+  .elementor .elementor-widget-elementskit-simple-tab .ekit-wid-con .tab-content .tab-pane {
+    padding: 20px 0 !important;
+    min-height: 120px;
+  }
+
+  /* Pendidikan & Pelatihan (elementor-1582) — stack cards cleanly */
+  .elementor-1582 .ekit-post-list-wrapper {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 14px !important;
+  }
+
+  .elementor-1582 .ekit-post-list-wrapper .elementor-icon-list-item {
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: 1 1 100% !important;
+    padding: 0 !important;
+  }
+
+  .elementor-1582 .elementor-element.elementor-element-d38f3f4 .elementor-icon-list-item a {
+    width: 100%;
+    padding: 24px 18px !important;
+  }
+
+  /* Kontak (elementor-1288) mobile fixes */
+  .elementor-1288 .elementor-element.elementor-element-0360695 {
+    --min-height: 80px !important;
+    min-height: 80px !important;
+  }
+
+  .elementor-1288 .elementor-element-65f1f94 > .e-con-inner {
+    flex-direction: column !important;
+    flex-wrap: wrap !important;
+    gap: 20px !important;
+  }
+
+  .elementor-1288 .elementor-element-ea54769,
+  .elementor-1288 .elementor-element-26cf955 {
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: 1 1 100% !important;
+  }
+
+  .sina-contact-form.apk-static-contact-form {
+    padding: 20px 18px;
+  }
+
+  .sina-contact-form .sina-contact-btn {
+    width: 100%;
+  }
+
+  .elementor-1288 .elementor-element-2e0776f .elementor-custom-embed iframe {
+    min-height: 320px !important;
+    height: 320px !important;
+  }
+
+  /* Artikel Orang Muda (elementor-3622) & Single Posts / Archives */
+  .elementor-3622 .elementor-element.elementor-element-1f1137b6 {
+    --min-height: 220px !important;
+    min-height: 220px !important;
+  }
+
+  .single-post .entry-content {
+    font-size: 15.5px;
+    line-height: 1.74;
+  }
+
+  .entry-content table,
+  .site-main table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .entry-content iframe,
+  .wp-block-embed iframe {
+    max-width: 100% !important;
+  }
+
+  .post-navigation .nav-links {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  #comments.comments-area {
+    padding: 20px 18px !important;
   }
 
   #comments.comments-area a {
     display: inline-block;
     margin-bottom: 8px;
+  }
+
+  /* Footer & Floating Controls on Mobile */
+  .site-footer .top-footer {
+    padding-top: 34px;
+    padding-bottom: 20px;
+  }
+
+  .site-footer .footer-widget-item {
+    margin-bottom: 22px;
   }
 
   .gtranslate_wrapper .gt_switcher_wrapper.apk-gt-host {
@@ -1341,18 +2209,32 @@ blockquote p:last-child,
   }
 
   .apk-gt-fab {
-    width: 48px;
-    height: 48px;
+    width: 46px;
+    height: 46px;
   }
 
   .apk-gt-menu {
-    bottom: 60px;
-    width: 216px;
+    bottom: 58px;
+    width: 214px;
   }
 
   #back-to-top {
-    bottom: 74px !important;
-    right: 20px !important;
+    bottom: 72px !important;
+    right: 19px !important;
+  }
+}
+
+@media (max-width: 420px) {
+  header.site-header .site-branding > a,
+  header.site-header.sticky-header .site-branding > a {
+    max-width: 36px !important;
+    width: 36px !important;
+  }
+
+  header.site-header .site-branding #headerLogo,
+  header.site-header.sticky-header .site-branding #headerLogo {
+    max-width: 36px !important;
+    max-height: 36px !important;
   }
 }
 

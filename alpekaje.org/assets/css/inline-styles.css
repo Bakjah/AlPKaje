@@ -8,16 +8,16 @@ body .apk-is-7 { background-image: url(../../wp-content/uploads/2025/04/1e87e569
 body .apk-is-8 { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 body .apk-is-9 { flex-basis: 100%; }
 body .apk-is-10 { margin-top: 14px; }
-body .apk-is-11 { display: inline-flex; align-items: center; gap: 6px; background: #f6ad15; color: #1a1a1a; font-weight: 700; padding: 11px 20px; border-radius: 6px; text-decoration: none; font-size: 14px; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12); transition: all 0.22s ease; }
-body .apk-is-11:hover { background: #e09a0b; color: #111111; transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16); }
-body .apk-is-12 { margin-top: 36px; padding: 24px 28px; background: #faf8fc; border: 1px solid rgba(131, 24, 172, 0.16); border-radius: 12px; box-shadow: 0 4px 16px rgba(18, 26, 36, 0.04); }
-body .apk-is-13 { margin-top: 0; margin-bottom: 8px; font-size: 19px; font-weight: 700; color: #1a1a1f; }
-body .apk-is-14 { margin-bottom: 16px; color: #4f545e; line-height: 1.65; }
-body .apk-is-15 { display: inline-block; background: #8318ac; color: #ffffff; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 14px; margin-right: 14px; box-shadow: 0 3px 10px rgba(131, 24, 172, 0.2); transition: all 0.22s ease; }
-body .apk-is-15:hover { background: #68118a; color: #ffffff; transform: translateY(-1px); box-shadow: 0 6px 16px rgba(131, 24, 172, 0.28); }
+body .apk-is-11 { display: inline-flex; align-items: center; gap: 6px; background: #f6ad15; color: #18181b; font-weight: 700; padding: 10px 18px; border-radius: 4px; text-decoration: none; font-size: 14px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12); transition: background-color 0.2s ease, box-shadow 0.2s ease; }
+body .apk-is-11:hover { background: #df990a; color: #111111; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16); }
+body .apk-is-12 { margin-top: 40px; padding: 24px 28px; background: #faf9fb; border: 1px solid rgba(24, 24, 27, 0.08); border-top: 2px solid #8318ac; border-radius: 0 0 4px 4px; }
+body .apk-is-13 { margin-top: 0; margin-bottom: 8px; font-size: 18px; font-weight: 700; color: #18181b; letter-spacing: -0.01em; }
+body .apk-is-14 { margin-bottom: 16px; color: #4f545e; line-height: 1.68; font-size: 15px; }
+body .apk-is-15 { display: inline-block; background: #8318ac; color: #ffffff; padding: 10px 20px; border-radius: 4px; text-decoration: none; font-weight: 600; font-size: 14px; margin-right: 16px; transition: background-color 0.2s ease; }
+body .apk-is-15:hover { background: #68128a; color: #ffffff; }
 body .apk-is-16 { color: #8318ac; font-weight: 600; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
 body .apk-is-16:hover { color: #b9331d; }
-body .apk-is-17 { display: none; margin-top: 14px; padding: 12px 16px; border-radius: 8px; font-size: 14px; line-height: 1.55; }
+body .apk-is-17 { display: none; margin-top: 14px; padding: 12px 16px; border-radius: 4px; font-size: 14px; line-height: 1.55; }
 body .apk-is-18 { color: #8318ac; text-decoration: underline; font-weight: 600; }
 body .apk-is-19 { background-image: url('../../wp-content/uploads/2023/10/Aliansi_Perempuan-1080x550.jpeg'); }
 body .apk-is-20 { background-image: url('../../wp-content/uploads/2023/10/pendidikan-dan-pelatihan-1040x550.jpeg'); }
