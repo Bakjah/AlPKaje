@@ -1,0 +1,1370 @@
+/* ==========================================================================
+   AlPeKaje — Professional UI Refinement Layer (Native CSS)
+   Preserves original brand palette (#8318ac, #d4bbdd, #f6ad15, #b9331d, #1085e4),
+   existing typography (Nunito, Open Sans, Poppins, Roboto), and original layout.
+   ========================================================================== */
+
+:root {
+  --apk-brand: #8318ac;
+  --apk-brand-dark: #68118a;
+  --apk-brand-soft: rgba(131, 24, 172, 0.08);
+  --apk-brand-ring: rgba(131, 24, 172, 0.22);
+  --apk-lavender: #d4bbdd;
+  --apk-gold: #f6ad15;
+  --apk-gold-hover: #e09a0b;
+  --apk-accent-hover: #b9331d;
+  --apk-blue: #1085e4;
+  --apk-blue-dark: #055394;
+  --apk-ink: #1a1a1f;
+  --apk-text: #3a3d45;
+  --apk-muted: #666b75;
+  --apk-border: rgba(18, 26, 36, 0.11);
+  --apk-surface: #ffffff;
+  --apk-surface-subtle: #f8f7fa;
+  --apk-radius-sm: 6px;
+  --apk-radius-md: 10px;
+  --apk-radius-lg: 14px;
+  --apk-shadow-xs: 0 2px 8px rgba(18, 26, 36, 0.05);
+  --apk-shadow-sm: 0 6px 20px rgba(18, 26, 36, 0.07);
+  --apk-shadow-md: 0 12px 32px rgba(18, 26, 36, 0.11);
+  --apk-transition: 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* --------------------------------------------------------------------------
+   1. Base Rendering, Overflow Guard & Accessible Focus
+   -------------------------------------------------------------------------- */
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+a,
+button,
+input,
+textarea,
+select {
+  transition: color var(--apk-transition),
+              background-color var(--apk-transition),
+              border-color var(--apk-transition),
+              box-shadow var(--apk-transition),
+              transform var(--apk-transition),
+              opacity var(--apk-transition);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--apk-brand);
+  outline-offset: 2px;
+}
+
+img {
+  height: auto;
+}
+
+/* --------------------------------------------------------------------------
+   2. Header, Sticky Bar & Navigation Polish
+   -------------------------------------------------------------------------- */
+.site-header {
+  transition: box-shadow var(--apk-transition), background-color var(--apk-transition);
+}
+
+.site-header.sticky-header,
+.site-header.fixed-header.sticky-header {
+  box-shadow: 0 4px 20px rgba(18, 26, 36, 0.09);
+}
+
+.site-header .site-branding a {
+  display: inline-flex;
+  align-items: center;
+}
+
+.site-header .site-branding img {
+  transition: transform var(--apk-transition);
+}
+
+.site-header .site-branding a:hover img {
+  transform: scale(1.03);
+}
+
+.main-navigation ul.menu > li > a {
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  position: relative;
+}
+
+.main-navigation ul.menu > li > a:hover,
+.main-navigation ul.menu > li.current-menu-item > a,
+.main-navigation ul.menu > li.current_page_item > a {
+  color: var(--apk-brand);
+}
+
+/* Refined dropdown submenu */
+.main-navigation ul.menu ul.sub-menu {
+  border-radius: var(--apk-radius-md);
+  box-shadow: var(--apk-shadow-md);
+  border: 1px solid var(--apk-border);
+  padding: 6px 0;
+  min-width: 220px;
+  overflow: hidden;
+  background-color: var(--apk-surface);
+}
+
+.main-navigation ul.menu ul.sub-menu li {
+  border-bottom: 1px solid rgba(18, 26, 36, 0.05);
+}
+
+.main-navigation ul.menu ul.sub-menu li:last-child {
+  border-bottom: none;
+}
+
+.main-navigation ul.menu ul.sub-menu li a {
+  padding: 11px 18px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--apk-ink);
+  display: block;
+}
+
+.main-navigation ul.menu ul.sub-menu li a:hover,
+.main-navigation ul.menu ul.sub-menu li.current-menu-item > a {
+  background-color: var(--apk-brand-soft);
+  color: var(--apk-brand);
+  padding-left: 22px;
+}
+
+/* Breadcrumbs refinement */
+.breadcrumbs {
+  border-radius: var(--apk-radius-sm);
+  padding: 12px 18px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--apk-muted);
+  border: 1px solid rgba(18, 26, 36, 0.06);
+}
+
+.breadcrumbs a {
+  color: var(--apk-brand);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.breadcrumbs a:hover {
+  color: var(--apk-accent-hover);
+  text-decoration: underline;
+}
+
+/* --------------------------------------------------------------------------
+   3. Typography, Articles, Lists, Blockquotes & Tables
+   -------------------------------------------------------------------------- */
+.wrap-detail-page {
+  padding-top: 32px;
+  padding-bottom: 56px;
+}
+
+.page-title.entry-title,
+.entry-header .entry-title {
+  line-height: 1.28;
+  letter-spacing: -0.015em;
+  margin-bottom: 18px;
+}
+
+.single-post .entry-content,
+.page .entry-content p {
+  line-height: 1.78;
+}
+
+.single-post .entry-content {
+  color: var(--apk-text);
+  font-size: 16px;
+}
+
+.single-post .entry-content p {
+  margin-bottom: 1.25em;
+}
+
+.single-post .entry-content h2,
+.single-post .entry-content h3,
+.single-post .entry-content h4 {
+  margin-top: 1.6em;
+  margin-bottom: 0.65em;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+.single-post .entry-content ul,
+.single-post .entry-content ol {
+  margin-bottom: 1.35em;
+  padding-left: 1.4em;
+}
+
+.single-post .entry-content li {
+  margin-bottom: 0.45em;
+  line-height: 1.72;
+}
+
+.single-post .entry-content img,
+.single-feature-image img {
+  border-radius: var(--apk-radius-md);
+}
+
+.single-feature-image {
+  margin-bottom: 28px;
+  overflow: hidden;
+  border-radius: var(--apk-radius-md);
+  box-shadow: var(--apk-shadow-xs);
+}
+
+/* Blockquote polish */
+blockquote,
+.wp-block-quote {
+  border-left: 4px solid var(--apk-brand);
+  background: var(--apk-surface-subtle);
+  padding: 18px 22px;
+  margin: 24px 0;
+  border-radius: 0 var(--apk-radius-md) var(--apk-radius-md) 0;
+  color: var(--apk-ink);
+  font-style: italic;
+  line-height: 1.75;
+}
+
+blockquote p:last-child,
+.wp-block-quote p:last-child {
+  margin-bottom: 0;
+}
+
+/* Clean, readable table styling across all pages */
+.entry-content table,
+.site-main table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 24px 0;
+  font-size: 15px;
+  background: var(--apk-surface);
+  border: 1px solid var(--apk-border);
+  border-radius: var(--apk-radius-md);
+  overflow: hidden;
+}
+
+.entry-content table thead th,
+.site-main table thead th {
+  background: var(--apk-surface-subtle);
+  color: var(--apk-ink);
+  font-weight: 700;
+  text-align: left;
+  padding: 12px 16px;
+  border-bottom: 2px solid var(--apk-border);
+}
+
+.entry-content table td,
+.site-main table td {
+  padding: 11px 16px;
+  border-bottom: 1px solid rgba(18, 26, 36, 0.06);
+  vertical-align: top;
+  line-height: 1.55;
+}
+
+.entry-content table tbody tr:hover,
+.site-main table tbody tr:hover {
+  background-color: var(--apk-brand-soft);
+}
+
+/* --------------------------------------------------------------------------
+   4. Buttons & Interactive Feedback
+   -------------------------------------------------------------------------- */
+.elementor-button,
+.button-primary,
+.sina-contact-btn,
+.wp-block-button__link {
+  border-radius: var(--apk-radius-sm);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.elementor-button:hover,
+.button-primary:hover,
+.sina-contact-btn:hover,
+.wp-block-button__link:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(18, 26, 36, 0.14);
+}
+
+.elementor-button:active,
+.button-primary:active,
+.sina-contact-btn:active,
+.wp-block-button__link:active {
+  transform: translateY(0) scale(0.985);
+}
+
+/* --------------------------------------------------------------------------
+   5. Cards, Archive Posts, Infoboxes, Team Cards & Modals
+   -------------------------------------------------------------------------- */
+
+/* Archive / blog cards */
+.archive article.post,
+.blog article.post {
+  background: var(--apk-surface);
+  border: 1px solid var(--apk-border);
+  border-radius: var(--apk-radius-md);
+  padding: 20px;
+  margin-bottom: 28px;
+  box-shadow: var(--apk-shadow-xs);
+  transition: transform var(--apk-transition), box-shadow var(--apk-transition), border-color var(--apk-transition);
+}
+
+.archive article.post:hover,
+.blog article.post:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--apk-shadow-sm);
+  border-color: rgba(131, 24, 172, 0.22);
+}
+
+.archive article.post .featured-image,
+.archive article.post .feature-image {
+  border-radius: var(--apk-radius-sm);
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.archive article.post .featured-image img,
+.archive article.post .feature-image img {
+  transition: transform 0.35s ease;
+}
+
+.archive article.post:hover .featured-image img,
+.archive article.post:hover .feature-image img {
+  transform: scale(1.03);
+}
+
+.cat-links a {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--apk-brand-soft);
+  color: var(--apk-brand);
+  text-decoration: none;
+  margin-bottom: 8px;
+}
+
+.cat-links a:hover {
+  background: var(--apk-brand);
+  color: #ffffff;
+}
+
+/* Post prev/next navigation */
+.post-navigation .nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: space-between;
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--apk-border);
+}
+
+.post-navigation .nav-links > div {
+  flex: 1 1 240px;
+}
+
+.post-navigation .nav-links a {
+  display: block;
+  padding: 14px 18px;
+  border: 1px solid var(--apk-border);
+  border-radius: var(--apk-radius-md);
+  background: var(--apk-surface);
+  color: var(--apk-ink);
+  text-decoration: none;
+  box-shadow: var(--apk-shadow-xs);
+}
+
+.post-navigation .nav-links a:hover {
+  border-color: var(--apk-brand);
+  color: var(--apk-brand);
+  transform: translateY(-2px);
+  box-shadow: var(--apk-shadow-sm);
+}
+
+/* Pagination */
+.pagination .page-numbers {
+  border-radius: var(--apk-radius-sm);
+  min-width: 38px;
+  height: 38px;
+  line-height: 38px;
+  text-align: center;
+  font-weight: 600;
+  border: 1px solid var(--apk-border);
+  margin: 0 4px;
+}
+
+.pagination .page-numbers.current,
+.pagination .page-numbers:hover {
+  background-color: var(--apk-brand);
+  border-color: var(--apk-brand);
+  color: #ffffff;
+}
+
+/* Visi & Misi infobox cards */
+.ekit_global_links .elementskit-infobox,
+.elementskit-infobox {
+  border-radius: var(--apk-radius-lg);
+  box-shadow: var(--apk-shadow-sm);
+  border: 1px solid var(--apk-border);
+  transition: transform var(--apk-transition), box-shadow var(--apk-transition);
+}
+
+.ekit_global_links .elementskit-infobox:hover,
+.elementskit-infobox:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--apk-shadow-md);
+}
+
+.elementskit-infobox .elementskit-info-box-title {
+  margin-bottom: 12px;
+  letter-spacing: -0.01em;
+}
+
+.elementskit-infobox p {
+  line-height: 1.78;
+}
+
+/* Struktur team cards & popup modal */
+.elementor-1282 .elementor-element.e-con-full.e-parent {
+  align-items: flex-start;
+}
+
+.elementor-1282 .elementor-widget-elementskit-team {
+  width: 100%;
+}
+
+.elementor-1282 .elementor-widget-elementskit-team .ekit-wid-con,
+.elementor-1282 .elementor-widget-elementskit-team .ekit-team-popup {
+  width: 100%;
+  display: block;
+}
+
+.elementor-1282 .elementor-widget-elementskit-team .ekit-wid-con .profile-card.ekit-team-style-default,
+.profile-card.ekit-team-style-default {
+  width: 100% !important;
+  height: 332px !important;
+  padding: 12px 12px 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  box-sizing: border-box !important;
+  border-radius: var(--apk-radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--apk-border);
+  box-shadow: var(--apk-shadow-xs);
+  background: var(--apk-surface);
+  transition: transform var(--apk-transition), box-shadow var(--apk-transition), border-color var(--apk-transition);
+}
+
+.elementor-1282 .elementor-widget-elementskit-team .ekit-wid-con .profile-card.ekit-team-style-default:hover,
+.profile-card.ekit-team-style-default:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--apk-shadow-md);
+  border-color: rgba(131, 24, 172, 0.28);
+}
+
+.elementor-1282 .elementor-widget-elementskit-team .ekit-wid-con .profile-card .profile-header.ekit-team-img,
+.profile-card .profile-header.ekit-team-img {
+  display: block !important;
+  width: 100% !important;
+  height: 210px !important;
+  margin: 0 !important;
+  border-radius: 8px !important;
+  overflow: hidden !important;
+  background-color: #f6f4f8;
+  flex: 0 0 210px !important;
+}
+
+.elementor-1282 .elementor-widget-elementskit-team .ekit-wid-con .profile-card .ekit-team-img.profile-header > img,
+.profile-card .profile-header.ekit-team-img img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center 15% !important;
+  border-radius: 0 !important;
+  display: block !important;
+  transition: transform 0.35s ease;
+}
+
+.profile-card:hover .profile-header.ekit-team-img img {
+  transform: scale(1.04);
+}
+
+.elementor-1282 .elementor-widget-elementskit-team .ekit-wid-con .profile-card .profile-body,
+.profile-card .profile-body {
+  height: 110px !important;
+  min-height: 110px !important;
+  max-height: 110px !important;
+  padding: 12px 6px 14px !important;
+  margin: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: center !important;
+  flex: 0 0 110px !important;
+  box-sizing: border-box !important;
+  overflow: hidden;
+}
+
+.elementor-1282 .elementor-widget-elementskit-team .ekit-wid-con .profile-card .profile-body .profile-title,
+.profile-card .profile-title {
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  line-height: 1.32 !important;
+  margin: 0 0 5px 0 !important;
+  color: var(--apk-ink) !important;
+}
+
+.elementor-1282 .elementor-widget-elementskit-team .ekit-wid-con .profile-card .profile-body .profile-title a,
+.profile-card .profile-title a {
+  text-decoration: none !important;
+  color: inherit !important;
+}
+
+.elementor-1282 .elementor-widget-elementskit-team .ekit-wid-con .profile-card .profile-body .profile-title a:hover,
+.profile-card .profile-title a:hover {
+  color: var(--apk-brand) !important;
+}
+
+.elementor-1282 .elementor-widget-elementskit-team .ekit-wid-con .profile-card .profile-body .profile-designation,
+.profile-card .profile-designation {
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  line-height: 1.32 !important;
+  margin: 0 !important;
+  color: var(--apk-brand) !important;
+  letter-spacing: 0.01em;
+}
+
+.elementskit-team-popup .modal-content {
+  border-radius: var(--apk-radius-lg);
+  border: 1px solid var(--apk-border);
+  box-shadow: 0 20px 56px rgba(18, 26, 36, 0.24);
+  overflow: hidden;
+}
+
+.elementskit-team-popup .modal-body {
+  padding: 28px;
+}
+
+.elementskit-team-popup .ekit-team-modal-img img {
+  border-radius: var(--apk-radius-md);
+}
+
+.elementskit-team-popup .ekit-team-modal-title {
+  margin-bottom: 4px;
+  line-height: 1.3;
+  color: var(--apk-ink);
+}
+
+.elementskit-team-popup .ekit-team-modal-position {
+  color: var(--apk-brand);
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 14px;
+}
+
+.elementskit-team-popup .ekit-team-modal-content {
+  color: var(--apk-text);
+  line-height: 1.72;
+  font-size: 15px;
+  margin-bottom: 18px;
+}
+
+.elementskit-team-popup .ekit-team-modal-list {
+  padding-top: 14px;
+  border-top: 1px solid var(--apk-border);
+}
+
+.elementskit-team-popup .ekit-team-modal-list li {
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+
+.elementskit-team-popup .ekit-team-modal-list a {
+  color: var(--apk-brand);
+  font-weight: 600;
+  margin-left: 6px;
+}
+
+.elementskit-team-popup .ekit-team-modal-list a:hover {
+  color: var(--apk-accent-hover);
+  text-decoration: underline;
+}
+
+.elementskit-team-popup .ekit-team-modal-close {
+  border-radius: 50%;
+  transition: background-color var(--apk-transition), transform var(--apk-transition);
+}
+
+.elementskit-team-popup .ekit-team-modal-close:hover {
+  transform: rotate(90deg);
+}
+
+/* Pendidikan & Pelatihan card list */
+.ekit-post-list-wrapper.ekit-enabled-bg-img .elementor-icon-list-item a {
+  border-radius: var(--apk-radius-md);
+  overflow: hidden;
+  box-shadow: var(--apk-shadow-xs);
+  transition: transform var(--apk-transition), box-shadow var(--apk-transition);
+}
+
+.ekit-post-list-wrapper.ekit-enabled-bg-img .elementor-icon-list-item a:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--apk-shadow-md);
+}
+
+/* --------------------------------------------------------------------------
+   6. Program Tabs (Peningkatan Kapasitas & Kampanye Tematik)
+   -------------------------------------------------------------------------- */
+.elementor .elementor-widget-elementskit-simple-tab .ekit-wid-con .elementkit-tab-wraper {
+  line-height: 1.6;
+}
+
+.elementor .elementor-widget-elementskit-simple-tab .ekit-wid-con .elementkit-tab-wraper.vertical {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  padding: 8px 0 16px;
+}
+
+.elementor .elementor-widget-elementskit-simple-tab .ekit-wid-con .elementkit-tab-wraper.vertical .elementkit-tab-nav {
+  flex: 0 0 300px;
+  max-width: 36%;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  list-style: none;
+}
+
+.elementor .elementor-widget-elementskit-simple-tab .ekit-wid-con .elementkit-tab-wraper.vertical .elementkit-nav-item {
+  width: 100%;
+  margin: 0 0 10px 0 !important;
+}
+
+.elementor .elementor-widget-elementskit-simple-tab .ekit-wid-con .elementkit-tab-wraper.vertical .elementkit-nav-item:last-child {
+  margin-bottom: 0 !important;
+}
+
+.elementor .elementor-widget-elementskit-simple-tab .ekit-wid-con .elementkit-tab-nav .elementkit-nav-item .elementkit-nav-link {
+  font-size: 14.5px !important;
+  font-weight: 600 !important;
+  line-height: 1.45 !important;
+  padding: 14px 18px !important;
+  border-radius: var(--apk-radius-md) !important;
+  border: 1px solid var(--apk-border) !important;
+  background-color: var(--apk-surface) !important;
+  color: var(--apk-ink) !important;
+  text-align: left !important;
+  justify-content: flex-start !important;
+  box-shadow: var(--apk-shadow-xs);
+  transition: all var(--apk-transition);
+}
+
+.elementor .elementor-widget-elementskit-simple-tab .ekit-wid-con .elementkit-tab-nav .elementkit-nav-item .elementkit-nav-link:hover {
+  border-color: var(--apk-brand) !important;
+  color: var(--apk-brand) !important;
+  background-color: var(--apk-brand-soft) !important;
+  transform: translateX(2px);
+}
+
+.elementor .elementor-widget-elementskit-simple-tab .ekit-wid-con .elementkit-tab-nav .elementkit-nav-item .elementkit-nav-link.active,
+.elementor .elementor-widget-elementskit-simple-tab .ekit-wid-con .elementkit-tab-nav .elementkit-nav-item .elementkit-nav-link.active:hover {
+  border-color: var(--apk-brand) !important;
+  background-color: var(--apk-brand) !important;
+  color: #ffffff !important;
+  box-shadow: 0 6px 18px rgba(131, 24, 172, 0.24);
+  transform: none;
+}
+
+.elementor .elementor-widget-elementskit-simple-tab .ekit-wid-con .elementkit-tab-nav .elementkit-nav-item .elementkit-nav-link.active .elementskit-tab-title {
+  color: #ffffff !important;
+}
+
+.elementor .elementor-widget-elementskit-simple-tab .ekit-wid-con .elementkit-tab-content {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.elementor .elementor-widget-elementskit-simple-tab .ekit-wid-con .tab-content .tab-pane {
+  background-color: var(--apk-surface) !important;
+  border: 1px solid var(--apk-border) !important;
+  border-radius: var(--apk-radius-lg) !important;
+  padding: 28px 32px !important;
+  min-height: 200px;
+  box-shadow: var(--apk-shadow-sm);
+  color: var(--apk-text) !important;
+  font-size: 15.5px;
+  line-height: 1.78;
+}
+
+.elementor .elementor-widget-elementskit-simple-tab .ekit-wid-con .tab-content .tab-pane p:last-child {
+  margin-bottom: 0;
+}
+
+/* --------------------------------------------------------------------------
+   7. Forms, Inputs & Embedded Maps (Kontak & Beranda)
+   -------------------------------------------------------------------------- */
+.sina-contact-form.apk-static-contact-form {
+  background: var(--apk-surface);
+  padding: 28px;
+  border-radius: var(--apk-radius-lg);
+  border: 1px solid var(--apk-border);
+  box-shadow: var(--apk-shadow-sm);
+}
+
+.sina-contact-form .sina-input-field,
+.entry-content input[type="text"],
+.entry-content input[type="email"],
+.entry-content input[type="url"],
+.entry-content textarea,
+.entry-content select {
+  width: 100%;
+  border: 1px solid #d4d8e0 !important;
+  border-radius: var(--apk-radius-sm) !important;
+  padding: 12px 15px !important;
+  font-size: 15px !important;
+  line-height: 1.5 !important;
+  color: var(--apk-ink) !important;
+  background-color: #ffffff !important;
+  margin-bottom: 16px !important;
+  box-sizing: border-box;
+}
+
+.sina-contact-form .sina-input-message {
+  min-height: 136px;
+  resize: vertical;
+}
+
+.sina-contact-form .sina-input-field:hover {
+  border-color: #aeb6c4 !important;
+}
+
+.sina-contact-form .sina-input-field:focus,
+.entry-content input:focus,
+.entry-content textarea:focus,
+.entry-content select:focus {
+  border-color: var(--apk-brand) !important;
+  box-shadow: 0 0 0 3px var(--apk-brand-ring) !important;
+  outline: none;
+}
+
+.sina-contact-form .sina-contact-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 12px 28px !important;
+  border-radius: var(--apk-radius-sm) !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  border: none;
+  cursor: pointer;
+}
+
+.sina-contact-form .sina-contact-btn:hover {
+  filter: brightness(0.95);
+}
+
+/* Google Maps iframe container polish */
+.elementor-widget-google_maps iframe {
+  border-radius: var(--apk-radius-lg);
+  border: 1px solid var(--apk-border);
+  box-shadow: var(--apk-shadow-sm);
+  display: block;
+}
+
+/* Kontak page: match Google Map height 100% to Contact Form height */
+.elementor-1288 .elementor-element-65f1f94 > .e-con-inner {
+  align-items: stretch !important;
+  gap: 24px !important;
+  padding-top: 8px;
+  padding-bottom: 16px;
+}
+
+@media (min-width: 768px) {
+  .elementor-1288 .elementor-element-65f1f94 > .e-con-inner {
+    flex-wrap: nowrap !important;
+  }
+
+  .elementor-1288 .elementor-element-ea54769 {
+    flex: 0 0 calc(38% - 12px) !important;
+    max-width: calc(38% - 12px) !important;
+    width: auto !important;
+  }
+
+  .elementor-1288 .elementor-element-26cf955 {
+    flex: 0 0 calc(62% - 12px) !important;
+    max-width: calc(62% - 12px) !important;
+    width: auto !important;
+  }
+}
+
+.elementor-1288 .elementor-element-ea54769,
+.elementor-1288 .elementor-element-26cf955 {
+  display: flex !important;
+  flex-direction: column !important;
+  align-self: stretch !important;
+}
+
+.elementor-1288 .elementor-element-d541f2a {
+  width: 100%;
+  margin-bottom: 0 !important;
+}
+
+.elementor-1288 .elementor-element-2e0776f.elementor-widget-google_maps {
+  flex: 1 1 auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100%;
+  height: 100% !important;
+  margin-bottom: 0 !important;
+}
+
+.elementor-1288 .elementor-element-2e0776f .elementor-custom-embed {
+  flex: 1 1 auto !important;
+  display: flex !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.elementor-1288 .elementor-element-2e0776f .elementor-custom-embed iframe {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 100% !important;
+  flex: 1 1 auto !important;
+}
+
+/* --------------------------------------------------------------------------
+   8. Footer & Back-to-Top Polish (Preserving #d4bbdd Lavender Palette)
+   -------------------------------------------------------------------------- */
+.site-footer .top-footer {
+  padding-top: 52px;
+  padding-bottom: 40px;
+}
+
+.site-footer .footer-widget-item {
+  margin-bottom: 24px;
+}
+
+.site-footer .widget .widget-title {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid rgba(131, 24, 172, 0.25);
+  display: inline-block;
+}
+
+.site-footer .wp-block-paragraph {
+  line-height: 1.7;
+  font-size: 14.5px;
+}
+
+.site-footer .wp-block-categories-list {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+
+.site-footer .wp-block-categories-list li {
+  margin-bottom: 8px;
+}
+
+.site-footer .wp-block-categories-list li a {
+  font-size: 14.5px;
+  font-weight: 500;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.site-footer .wp-block-categories-list li a:hover {
+  color: var(--apk-brand);
+  transform: translateX(3px);
+}
+
+/* Donate button in footer */
+.site-footer .apk-donate-cta a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: var(--apk-gold);
+  color: #1a1a1a;
+  font-weight: 700;
+  padding: 11px 20px;
+  border-radius: var(--apk-radius-sm);
+  text-decoration: none;
+  font-size: 14px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+}
+
+.site-footer .apk-donate-cta a:hover {
+  background-color: var(--apk-gold-hover);
+  color: #111111;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16);
+}
+
+.site-footer .apk-donate-cta a:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Social icons in bottom footer (dark #000000d9 surface) */
+.bottom-footer {
+  padding-top: 24px;
+  padding-bottom: 24px;
+  color: #e4e4e7;
+}
+
+.bottom-footer .social-profile .social-group {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  padding: 0;
+  margin: 0 0 16px;
+  list-style: none;
+}
+
+.bottom-footer .social-profile .social-group li {
+  margin: 0;
+}
+
+.bottom-footer .social-profile .social-group li a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  font-size: 16px;
+}
+
+.bottom-footer .social-profile .social-group li a i {
+  width: auto;
+  height: auto;
+  color: inherit;
+}
+
+.bottom-footer .social-profile .social-group li a:hover,
+.bottom-footer .social-profile .social-group li a:focus {
+  background-color: var(--apk-brand);
+  border-color: var(--apk-brand);
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(131, 24, 172, 0.4);
+}
+
+.bottom-footer .site-info {
+  font-size: 13.5px;
+  color: #d4d4d8;
+}
+
+.bottom-footer .site-info a {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.bottom-footer .site-info a:hover {
+  color: var(--apk-lavender);
+}
+
+/* Back to top button — aligned cleanly above floating Translate FAB */
+#back-to-top {
+  bottom: 84px !important;
+  right: 28px !important;
+  z-index: 99990;
+}
+
+#back-to-top a {
+  border-radius: 50%;
+  box-shadow: var(--apk-shadow-sm);
+}
+
+#back-to-top a:hover {
+  background-color: var(--apk-brand);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* --------------------------------------------------------------------------
+   8b. Floating Circular Translate Button & Language Dropdown (GTranslate)
+   -------------------------------------------------------------------------- */
+.gtranslate_wrapper .gt_switcher_wrapper.apk-gt-host {
+  bottom: 22px !important;
+  right: 22px !important;
+  z-index: 99995 !important;
+}
+
+.gtranslate_wrapper .apk-gt-native-select {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+  pointer-events: none !important;
+}
+
+.apk-gt-widget {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Nunito", "Open Sans", "Poppins", sans-serif;
+}
+
+.apk-gt-fab {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.28);
+  background: linear-gradient(135deg, #8318ac 0%, #631083 100%);
+  color: #ffffff;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 24px rgba(131, 24, 172, 0.34), 0 2px 8px rgba(0, 0, 0, 0.16);
+  transition: transform var(--apk-transition), box-shadow var(--apk-transition), background var(--apk-transition);
+}
+
+.apk-gt-fab:hover {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 12px 28px rgba(131, 24, 172, 0.44), 0 4px 12px rgba(0, 0, 0, 0.18);
+  background: linear-gradient(135deg, #931ec0 0%, #6d1291 100%);
+}
+
+.apk-gt-fab:active {
+  transform: translateY(0) scale(0.96);
+}
+
+.apk-gt-widget.is-open .apk-gt-fab {
+  box-shadow: 0 0 0 4px rgba(131, 24, 172, 0.22), 0 10px 26px rgba(131, 24, 172, 0.42);
+}
+
+.apk-gt-badge {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  min-width: 21px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--apk-brand);
+  border: 1.5px solid var(--apk-brand);
+  font-size: 9.5px;
+  font-weight: 800;
+  line-height: 15px;
+  letter-spacing: 0.03em;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+  pointer-events: none;
+}
+
+.apk-gt-menu {
+  position: absolute;
+  right: 0;
+  bottom: 64px;
+  width: 232px;
+  background: #ffffff;
+  border: 1px solid rgba(18, 26, 36, 0.11);
+  border-radius: 14px;
+  box-shadow: 0 18px 44px rgba(18, 26, 36, 0.18), 0 4px 14px rgba(131, 24, 172, 0.08);
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px) scale(0.96);
+  transform-origin: bottom right;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.2s ease;
+}
+
+.apk-gt-widget.is-open .apk-gt-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.apk-gt-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 14px;
+  background: #faf7fc;
+  border-bottom: 1px solid rgba(131, 24, 172, 0.12);
+  color: var(--apk-ink);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.apk-gt-header-icon {
+  display: inline-flex;
+  align-items: center;
+  color: var(--apk-brand);
+}
+
+.apk-gt-header-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.apk-gt-list {
+  max-height: 280px;
+  overflow-y: auto;
+  padding: 6px;
+}
+
+.apk-gt-list::-webkit-scrollbar {
+  width: 5px;
+}
+
+.apk-gt-list::-webkit-scrollbar-thumb {
+  background: rgba(131, 24, 172, 0.22);
+  border-radius: 999px;
+}
+
+.apk-gt-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--apk-text);
+  font-size: 13.5px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.apk-gt-item:hover {
+  background: var(--apk-brand-soft);
+  color: var(--apk-brand);
+}
+
+.apk-gt-item.is-active {
+  background: rgba(131, 24, 172, 0.12);
+  color: var(--apk-brand);
+  font-weight: 700;
+}
+
+.apk-gt-code {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 22px;
+  padding: 0 5px;
+  border-radius: 6px;
+  background: #f2eef6;
+  color: var(--apk-brand);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
+}
+
+.apk-gt-item.is-active .apk-gt-code {
+  background: var(--apk-brand);
+  color: #ffffff;
+}
+
+.apk-gt-name {
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.apk-gt-check {
+  opacity: 0;
+  color: var(--apk-brand);
+  flex-shrink: 0;
+  transition: opacity 0.16s ease;
+}
+
+.apk-gt-item.is-active .apk-gt-check {
+  opacity: 1;
+}
+
+/* --------------------------------------------------------------------------
+   9. Sidebar Widgets Polish
+   -------------------------------------------------------------------------- */
+.sidebar .widget {
+  background: var(--apk-surface);
+  border: 1px solid var(--apk-border);
+  border-radius: var(--apk-radius-md);
+  padding: 20px;
+  margin-bottom: 24px;
+  box-shadow: var(--apk-shadow-xs);
+}
+
+.sidebar .widget .widget-title {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--apk-border);
+}
+
+/* --------------------------------------------------------------------------
+   10. Responsive Polish (Tablet & Mobile)
+   -------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+  .wrap-detail-page {
+    padding-top: 24px;
+    padding-bottom: 40px;
+  }
+
+  .sina-contact-form.apk-static-contact-form {
+    padding: 22px;
+  }
+}
+
+@media (max-width: 767px) {
+  .wrap-detail-page {
+    padding-top: 18px;
+    padding-bottom: 32px;
+  }
+
+  .page-title.entry-title,
+  .entry-header .entry-title {
+    font-size: 24px;
+    line-height: 1.3;
+  }
+
+  /* Stack vertical program tabs cleanly on mobile */
+  .elementor .elementor-widget-elementskit-simple-tab .ekit-wid-con .elementkit-tab-wraper.vertical {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .elementor .elementor-widget-elementskit-simple-tab .ekit-wid-con .elementkit-tab-wraper.vertical .elementkit-tab-nav {
+    flex: 1 1 100% !important;
+    max-width: 100% !important;
+    width: 100%;
+    margin-right: 0 !important;
+  }
+
+  .elementor .elementor-widget-elementskit-simple-tab .ekit-wid-con .tab-content .tab-pane {
+    padding: 20px !important;
+    min-height: 140px;
+  }
+
+  .sina-contact-form.apk-static-contact-form {
+    padding: 18px;
+  }
+
+  .sina-contact-form .sina-contact-btn {
+    width: 100%;
+  }
+
+  .elementor-1288 .elementor-element-2e0776f .elementor-custom-embed iframe {
+    min-height: 360px !important;
+    height: 360px !important;
+  }
+
+  .elementskit-team-popup .modal-body {
+    padding: 20px;
+  }
+
+  .elementor-1282 .elementor-widget-elementskit-team .ekit-wid-con .profile-card.ekit-team-style-default {
+    max-width: 280px;
+    margin: 0 auto;
+    height: 356px !important;
+  }
+
+  .elementor-1282 .elementor-widget-elementskit-team .ekit-wid-con .profile-card .profile-header.ekit-team-img {
+    height: 240px !important;
+    flex: 0 0 240px !important;
+  }
+
+  .elementor-1282 .elementor-widget-elementskit-team .ekit-wid-con .profile-card .profile-body {
+    height: 104px !important;
+    min-height: 104px !important;
+    max-height: 104px !important;
+    flex: 0 0 104px !important;
+  }
+
+  .site-footer .top-footer {
+    padding-top: 36px;
+    padding-bottom: 24px;
+  }
+
+  .slicknav_nav a {
+    padding: 11px 14px !important;
+    font-size: 15px;
+    line-height: 1.4;
+  }
+
+  #comments.comments-area a {
+    display: inline-block;
+    margin-bottom: 8px;
+  }
+
+  .gtranslate_wrapper .gt_switcher_wrapper.apk-gt-host {
+    bottom: 16px !important;
+    right: 16px !important;
+  }
+
+  .apk-gt-fab {
+    width: 48px;
+    height: 48px;
+  }
+
+  .apk-gt-menu {
+    bottom: 60px;
+    width: 216px;
+  }
+
+  #back-to-top {
+    bottom: 74px !important;
+    right: 20px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
